@@ -11,15 +11,15 @@ Todas las tareas, agrupadas por fase. El detalle está en cada nota de fase.
 
 ## Fase 1 — [[Fase 1 - Ordenar y configurar]]
 
-- [ ] Crear repo en GitHub y primer commit con el `index.html` actual
-- [ ] Separar en `index.html`, `estilos.css` y `src/`
-- [ ] Extraer `motor.js` sin DOM
-- [ ] Crear `azar.js` con mulberry32
-- [ ] Hacer que el motor reciba el azar como parámetro
-- [ ] Escribir tests del motor (podio, empates, llegada)
-- [ ] Pantalla de configuración: 2 a 8 jugadores
-- [ ] Configurar meta y velocidad
-- [ ] Publicar en GitHub Pages
+- [x] Crear repo en GitHub y primer commit con el `index.html` actual
+- [x] Separar en `index.html`, `estilos.css` y `src/`
+- [x] Extraer `motor.js` sin DOM
+- [x] Crear `azar.js` con mulberry32
+- [x] Hacer que el motor reciba el azar como parámetro
+- [x] Escribir tests del motor (podio, empates, llegada)
+- [x] Pantalla de configuración: 2 a 8 jugadores
+- [x] Configurar meta y velocidad
+- [x] Publicar en GitHub Pages
 
 ## Fase 2 — [[Fase 2 - Mejor experiencia]]
 

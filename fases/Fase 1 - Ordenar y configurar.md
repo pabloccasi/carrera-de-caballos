@@ -82,13 +82,13 @@ Se usa **Vitest** ([[06 Decisiones#D-003 Vitest para los tests|D-003]]). Casos m
 
 ## Listo cuando
 
-- [ ] El proyecto está en GitHub con commits claros
-- [ ] Hay archivos separados y el juego anda igual que antes
-- [ ] `motor.js` no usa DOM ni `Math.random()`
-- [ ] Misma semilla = misma carrera
-- [ ] Los tests del motor pasan (incluyendo D-001 y D-002)
-- [ ] Se configuran 2 a 8 jugadores, meta y velocidad
-- [ ] El juego está online en GitHub Pages
+- [x] El proyecto está en GitHub con commits claros
+- [x] Hay archivos separados y el juego anda igual que antes
+- [x] `motor.js` no usa DOM ni `Math.random()`
+- [x] Misma semilla = misma carrera
+- [x] Los tests del motor pasan (incluyendo D-001 y D-002)
+- [x] Se configuran 2 a 8 jugadores, meta y velocidad
+- [x] El juego está online en GitHub Pages
 
 > [!note] Para estudiar
 > Conceptos de esta fase: módulos ES (`import`/`export`), función pura, pseudoaleatorio, test unitario.

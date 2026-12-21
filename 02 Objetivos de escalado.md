@@ -13,17 +13,17 @@ creado: 2026-12-21
 
 Que se pueda seguir agregando cosas sin que todo se rompa.
 
-- [ ] La lógica del juego vive en un módulo sin DOM (`motor.js`)
-- [ ] Hay tests automáticos del motor y pasan
-- [ ] Una carrera con la misma semilla da siempre el mismo resultado
-- [ ] El proyecto está en GitHub con commits claros
-- [ ] Puedo cambiar la cantidad de jugadores sin tocar el motor
+- [x] La lógica del juego vive en un módulo sin DOM (`motor.js`)
+- [x] Hay tests automáticos del motor y pasan
+- [x] Una carrera con la misma semilla da siempre el mismo resultado
+- [x] El proyecto está en GitHub con commits claros
+- [x] Puedo cambiar la cantidad de jugadores sin tocar el motor
 
 ## 2. Escalar el juego
 
 Que haya más para hacer y que sea más lindo jugar.
 
-- [ ] Se configuran de 2 a 8 jugadores, la meta y la velocidad
+- [x] Se configuran de 2 a 8 jugadores, la meta y la velocidad
 - [ ] Hay animación y sonido (con botón de silencio)
 - [ ] El historial y las estadísticas se guardan entre sesiones
 - [ ] Se puede apostar con fichas virtuales (sin dinero real)

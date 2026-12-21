@@ -3,6 +3,8 @@
 Juego de carreras de caballos hecho con HTML, CSS y JavaScript (sin librerías).
 Empezó como práctica de Python en 1er año. Plan de escalado en las notas `00 Inicio.md` a `07 Riesgos.md`.
 
+**Jugalo online:** https://pabloccasi.github.io/carrera-de-caballos/
+
 ## Reglas
 
 - De 2 a 8 jugadores. Cada ronda, cada caballo avanza de 1 a 8 puntos al azar.

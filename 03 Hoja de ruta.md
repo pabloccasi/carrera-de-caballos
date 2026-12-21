@@ -36,7 +36,7 @@ flowchart LR
 
 ## Seguimiento
 
-- [ ] Fase 1 terminada
+- [x] Fase 1 terminada
 - [ ] Fase 2 terminada
 - [ ] Fase 3 terminada
 - [ ] Fase 4 terminada
