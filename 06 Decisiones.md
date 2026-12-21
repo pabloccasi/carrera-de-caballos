@@ -1,0 +1,43 @@
+---
+tags: [carrera-de-caballos, decisiones]
+creado: 2026-12-21
+---
+
+# 06 · Decisiones
+
+← [[05 Backlog]] · Siguiente: [[07 Riesgos]]
+
+Para anotar una nueva usá [[Plantilla de decision]].
+
+## Tomadas
+
+### D-001 Podio por orden de llegada
+
+- **Fecha:** 2026-12-21
+- **Estado:** ✅ tomada
+- **Decisión:** todos corren hasta llegar a la meta. El podio se arma según **en qué ronda llegó** cada caballo (el primero que llega es 1°, etc.).
+- **Por qué:** es más justo que cortar la carrera cuando llega el primero, y deja que todos terminen.
+- **Afecta a:** `motor.js` ([[Fase 1 - Ordenar y configurar]])
+
+### D-002 Llegadas en la misma ronda
+
+- **Fecha:** 2026-12-21
+- **Estado:** ✅ tomada
+- **Decisión:** si varios llegan a la meta en la misma ronda, va primero el que tenga **más puntos** (el que se pasó más de la meta). Si tienen **iguales puntos, empatan** y comparten el puesto.
+- **Por qué:** evita desempatar al azar y se puede testear.
+- **Afecta a:** cálculo del podio en `motor.js` y sus tests.
+
+> [!example] Ejemplo
+> Meta 100. En la misma ronda llegan A con 103, B con 101 y C con 103. Podio: A y C empatan en 1°, B es 3°.
+
+## Pendientes
+
+| Tema | Opciones | Se decide en |
+|---|---|---|
+| Servidor propio vs Supabase/Firebase | Node.js propio (aprendo más) vs servicio listo (menos trabajo) | [[Fase 3 - Multijugador online]] |
+| Vitest vs Jest | Vitest (más moderno, rápido con Vite) vs Jest (muy usado, más material) | [[Fase 1 - Ordenar y configurar]] |
+| Hosting del servidor | Render, Railway, Fly.io | [[Fase 4 - Publicar y escalar]] |
+| Registro de usuarios vs apodo | Cuenta con login vs solo elegir un apodo | [[Fase 3 - Multijugador online]] |
+
+> [!tip] Cómo decidir
+> Anotá opciones, ventajas y desventajas, y elegí con una fecha. Una decisión pendiente que no frena nada puede esperar; la de Vitest vs Jest hay que resolverla antes de escribir los primeros tests.
