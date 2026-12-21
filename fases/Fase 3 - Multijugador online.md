@@ -22,6 +22,14 @@ creado: 2026-12-21
 - El servidor **importa `motor.js` y `azar.js`** (por eso el motor no puede tener DOM).
 - Un evento de prueba (`ping`/`pong`) para confirmar la conexión.
 
+> [!tip] Lo que se aprendió
+> - **Dos archivos para el servidor:** `servidor/app.js` lo *arma* (`crearServidor()`) y `servidor/index.js` lo *arranca*. Separarlos permite levantarlo en los tests en un puerto libre (`iniciar(0)`).
+> - **El motor se comparte:** `app.js` importa `../src/motor.js`, el mismo archivo que usa el navegador. `/salud` devuelve los límites que lee del motor, y un test lo comprueba.
+> - **ack:** en `socket.emit("ping", respuesta)` el último argumento es una función con la que el servidor contesta. Lo que llega de afuera no es confiable, así que se verifica que sea una función antes de llamarla.
+> - **CORS:** el navegador solo deja conectar desde las páginas permitidas (`localhost:8000` y GitHub Pages). Se cambia con la variable de entorno `ORIGENES_PERMITIDOS`. Se comprobó que un sitio cualquiera no recibe la cabecera `Access-Control-Allow-Origin`.
+> - Se apagó `x-powered-by` para no anunciar que es Express.
+> - Cómo probarlo: `npm run servidor` y abrir `http://localhost:3000/salud`. Los tests están en `tests/servidor.test.js`.
+
 ### 2. Salas con código
 - Al crear una sala se genera un código corto (por ejemplo 5 letras).
 - Otros jugadores entran escribiendo el código.

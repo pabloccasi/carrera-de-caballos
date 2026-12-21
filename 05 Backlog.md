@@ -32,7 +32,7 @@ Todas las tareas, agrupadas por fase. El detalle está en cada nota de fase.
 
 ## Fase 3 — [[Fase 3 - Multijugador online]]
 
-- [ ] Servidor Node.js con Socket.IO
+- [x] Servidor Node.js con Socket.IO
 - [ ] Salas con código
 - [ ] El servidor tira los números con `motor.js`
 - [ ] Mensajes: crear-sala, unirse, listo, estado, fin

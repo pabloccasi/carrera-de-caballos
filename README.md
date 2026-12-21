@@ -27,7 +27,8 @@ src/estadisticas.js números a partir del historial (función pura)
 src/almacen.js  acceso seguro a localStorage
 src/pantalla.js dibuja y lee del DOM
 src/main.js     conecta todo
-tests/          tests del motor y del azar
+servidor/       servidor Node.js + Socket.IO (app.js lo arma, index.js lo arranca)
+tests/          tests con Vitest (motor, azar, historial, apuestas, estadísticas, servidor...)
 ```
 
 ## Cómo usarlo
@@ -35,8 +36,14 @@ tests/          tests del motor y del azar
 Los módulos ES no andan abriendo el archivo con doble clic; hace falta un servidor local:
 
 ```bash
-npm start        # http://localhost:8000 (la página se adapta a celular, tablet y compu)
-npm install      # la primera vez (instala Vitest)
-npm test         # corre los tests una vez
+npm install         # la primera vez (instala las dependencias)
+npm start           # el juego en http://localhost:8000 (se adapta a celular, tablet y compu)
+npm test            # corre los tests una vez
 npm run test:watch  # los vuelve a correr al guardar
+```
+
+El multijugador online (en construcción, Fase 3) necesita además un servidor propio de Node.js:
+
+```bash
+npm run servidor    # http://localhost:3000/salud
 ```
