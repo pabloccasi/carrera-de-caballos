@@ -3,12 +3,15 @@
 
 import { mulberry32, semillaAleatoria } from "./azar.js";
 import { crearSonido } from "./sonido.js";
+import { crearHistorial, armarRegistro, ganadores } from "./historial.js";
 import { LIMITES, crearCarrera, jugarRonda, calcularPodio, validarConfig } from "./motor.js";
 import {
   mostrarPantalla,
   mostrarSilencio,
   dibujarCamposNombres,
   leerConfig,
+  cargarConfig,
+  dibujarHistorial,
   mostrarErrores,
   prepararPista,
   fijarDuracion,
@@ -25,6 +28,7 @@ const DURACION_MANUAL_MS = 450;
 const DURACION_MAX_MS = 600;
 
 const sonido = crearSonido();
+const historial = crearHistorial();
 
 let carrera = null;
 let azar = null;
@@ -41,12 +45,34 @@ function refrescar() {
   actualizarBotones({ terminada: carrera.terminada, auto: temporizador !== null });
 }
 
+// Convierte los registros guardados en textos listos para mostrar.
+function mostrarHistorial() {
+  const medallas = { 1: "🥇", 2: "🥈", 3: "🥉" };
+  dibujarHistorial(
+    historial.listar().map((r) => ({
+      fecha: new Date(r.fecha).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" }),
+      resumen: `${ganadores(r).join(" y ")} ${ganadores(r).length > 1 ? "empataron" : "ganó"} · ${r.nombres.length} jugadores · meta ${r.meta} · ${r.rondas} rondas`,
+      podio: r.podio
+        .filter((p) => p.puesto <= 3)
+        .map((p) => `${medallas[p.puesto]} ${p.nombre} (${p.puntos})`)
+        .join("  "),
+      semilla: r.semilla,
+    }))
+  );
+}
+
 function proximaRonda() {
+  const yaEstabaTerminada = carrera.terminada;
   carrera = jugarRonda(carrera, azar);
   sonido.sonarAvance();
   // ¿Alguien cruzó la meta justo en esta ronda?
   if (carrera.jugadores.some((j) => j.llegada === carrera.ronda)) sonido.sonarLlegada();
   if (carrera.terminada) detenerAuto();
+  // Se guarda una sola vez, justo en la ronda en que termina.
+  if (carrera.terminada && !yaEstabaTerminada) {
+    historial.agregar(armarRegistro({ carrera, podio: calcularPodio(carrera), semilla }));
+    mostrarHistorial();
+  }
   refrescar();
 }
 
@@ -117,6 +143,21 @@ $("form-config").addEventListener("submit", largar);
 $("btn-proxima").addEventListener("click", proximaRonda);
 $("btn-auto").addEventListener("click", alternarAuto);
 $("btn-nueva").addEventListener("click", nuevaCarrera);
+$("lista-historial").addEventListener("click", (evento) => {
+  const boton = evento.target.closest("button[data-indice]");
+  if (!boton) return;
+  const registro = historial.listar()[Number(boton.dataset.indice)];
+  if (registro) {
+    cargarConfig(registro);
+    window.scrollTo({ top: 0 });
+  }
+});
+$("btn-borrar-historial").addEventListener("click", () => {
+  if (confirm("¿Borrar todo el historial? No se puede deshacer.")) {
+    historial.borrar();
+    mostrarHistorial();
+  }
+});
 $("btn-silencio").addEventListener("click", () => {
   mostrarSilencio(sonido.alternarSilencio());
   sonido.sonarAvance(); // se escucha solo si se acaba de reactivar
@@ -124,3 +165,4 @@ $("btn-silencio").addEventListener("click", () => {
 
 mostrarSilencio(sonido.silenciado);
 mostrarPantalla("config");
+mostrarHistorial();

@@ -25,7 +25,7 @@ Todas las tareas, agrupadas por fase. El detalle está en cada nota de fase.
 
 - [x] Animación del avance de los caballos
 - [x] Sonido con botón de silencio
-- [ ] Guardar historial en `localStorage`
+- [x] Guardar historial en `localStorage`
 - [ ] Pantalla de estadísticas
 - [ ] Apuestas con fichas virtuales
 - [ ] Diseño adaptativo con media queries (sin versión aparte para celulares)

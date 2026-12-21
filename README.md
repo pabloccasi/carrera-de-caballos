@@ -21,6 +21,8 @@ estilos.css     aspecto
 src/motor.js    reglas del juego (sin DOM)
 src/azar.js     azar con semilla (mulberry32)
 src/sonido.js   efectos de sonido (Web Audio) y silencio
+src/historial.js carreras guardadas en localStorage (últimas 50)
+src/almacen.js  acceso seguro a localStorage
 src/pantalla.js dibuja y lee del DOM
 src/main.js     conecta todo
 tests/          tests del motor y del azar

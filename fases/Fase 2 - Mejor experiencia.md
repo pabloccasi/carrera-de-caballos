@@ -36,6 +36,13 @@ creado: 2026-12-21
 - Limitar la cantidad (por ejemplo las últimas 50).
 - Como se guarda la semilla, se puede **repetir** una carrera ([[Fase 1 - Ordenar y configurar]]).
 
+> [!tip] Lo que se aprendió
+> - `localStorage` guarda solo **texto**: `JSON.stringify` para guardar y `JSON.parse` para leer. Ver `src/historial.js`.
+> - Lo que se lee hay que **validarlo**: la persona (o una versión vieja del juego) pudo dejar datos rotos. `listar()` descarta lo que no tiene la forma esperada y nunca explota.
+> - Se guarda lo mínimo para repetir la carrera: semilla, meta y nombres. Con eso el motor reproduce el mismo podio (hay un test que lo comprueba).
+> - `almacenSeguro()` quedó en `src/almacen.js` y lo comparten el sonido y el historial.
+> - En la pantalla se usó **delegación de eventos**: un solo `click` en la lista atiende a todos los botones "Repetir", aunque se creen después.
+
 ```js
 localStorage.setItem("historial", JSON.stringify(lista));
 const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
@@ -69,7 +76,7 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 
 - [x] Los caballos se mueven con animación suave
 - [x] El sonido se puede silenciar y se recuerda
-- [ ] El historial sobrevive a cerrar la pestaña
+- [x] El historial sobrevive a cerrar la pestaña
 - [ ] Hay una pantalla de estadísticas con datos correctos
 - [ ] Las apuestas usan solo fichas virtuales y está aclarado
 - [ ] La misma página se adapta a pantallas chicas y grandes con media queries, sin versión aparte

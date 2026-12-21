@@ -160,6 +160,25 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .lista-podio { list-style: none; padding: 0; margin: 0; }
 .lista-podio li { padding: 0.3rem 0; }
 
+/* ---------- Historial ---------- */
+
+.historial {
+  margin-top: 2rem;
+  border-top: 1px solid #567a5a;
+}
+
+.lista-historial { list-style: none; padding: 0; margin: 0 0 1rem; }
+
+.entrada {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.6rem;
+}
+.entrada p { margin: 0.2rem 0; }
+.entrada .resumen { opacity: 0.9; }
+.entrada .repetir { margin-top: 0.4rem; padding: 0.4rem 0.7rem; font-size: 0.9rem; }
+
 @media (max-width: 480px) {
   .botones button { flex: 1 1 100%; }
 }

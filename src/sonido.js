@@ -7,32 +7,13 @@
 //  2. crearContexto y almacen se reciben por parámetro. En el navegador son los
 //     reales; en los tests son falsos. Eso se llama inyección de dependencias.
 
+import { almacenSeguro } from "./almacen.js";
+
 const CLAVE_SILENCIO = "carrera.silencio";
 
 function crearContextoReal() {
   const AC = globalThis.AudioContext ?? globalThis.webkitAudioContext;
   return AC ? new AC() : null;
-}
-
-// localStorage puede tirar error (modo privado, bloqueado por el usuario...).
-// Si pasa, el sonido sigue andando; solo no se recuerda la elección.
-function almacenSeguro() {
-  return {
-    getItem(clave) {
-      try {
-        return globalThis.localStorage.getItem(clave);
-      } catch {
-        return null;
-      }
-    },
-    setItem(clave, valor) {
-      try {
-        globalThis.localStorage.setItem(clave, valor);
-      } catch {
-        /* no pasa nada */
-      }
-    },
-  };
 }
 
 export function crearSonido({

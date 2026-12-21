@@ -70,6 +70,44 @@ export function mostrarErrores(errores) {
   caja.hidden = errores.length === 0;
 }
 
+// Rellena el formulario con una carrera guardada (para repetirla).
+export function cargarConfig({ nombres, meta, semilla }) {
+  $("cantidad").value = String(nombres.length);
+  dibujarCamposNombres(nombres.length);
+  $("nombres")
+    .querySelectorAll("input")
+    .forEach((input, i) => {
+      input.value = nombres[i];
+    });
+  $("meta").value = String(meta);
+  $("semilla").value = String(semilla);
+  mostrarErrores([]);
+}
+
+// ---------- Historial ----------
+
+// Cada botón "Repetir" lleva data-indice; main.js lo escucha con un solo
+// listener en la lista (delegación de eventos).
+// Las entradas llegan con los textos ya armados (fecha, resumen, podio) para
+// que esta función siga siendo solo dibujo.
+export function dibujarHistorial(entradas) {
+  const lista = $("lista-historial");
+  lista.replaceChildren();
+
+  entradas.forEach(({ fecha, resumen, podio, semilla }, indice) => {
+    const item = el("li", "entrada");
+    item.append(el("strong", "", fecha), el("p", "resumen", resumen), el("p", "podio-chico", podio));
+    const boton = el("button", "repetir", `Repetir (semilla ${semilla})`);
+    boton.type = "button";
+    boton.dataset.indice = String(indice);
+    item.append(boton);
+    lista.append(item);
+  });
+
+  $("historial-vacio").hidden = entradas.length > 0;
+  $("btn-borrar-historial").hidden = entradas.length === 0;
+}
+
 // ---------- Carrera ----------
 
 // Referencias a las filas de la pista. Se crean UNA vez por carrera
