@@ -295,3 +295,37 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 @media (max-height: 500px) and (orientation: landscape) {
   h1 { font-size: 1.2rem; margin: 0.4rem 0; }
 }
+
+/* ---------- Jugar online ---------- */
+.online-entrada { width: 100%; margin-bottom: 1rem; }
+.caja-online {
+  border: 1px solid var(--pasto);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+}
+.caja-online h3 { margin-top: 0; }
+.codigo-sala strong {
+  font-size: 1.75rem;
+  letter-spacing: 0.2em;
+  font-family: monospace;
+}
+.jugadores-sala { list-style: none; padding: 0; margin: 0.75rem 0; }
+.jugadores-sala li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--pasto);
+}
+.jugadores-sala li.desconectado { opacity: 0.6; }
+.etiqueta {
+  font-size: 0.85rem;
+  background: var(--panel);
+  border: 1px solid var(--pasto);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+#pantalla-online > button,
+#online-sala > button { margin-top: 0.75rem; }

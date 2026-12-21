@@ -187,7 +187,7 @@ export function crearSalas({
         semilla: null,
       };
       salas.set(codigo, sala);
-      return { ok: true, codigo, jugadorId: anfitrion.id, sala: vista(sala) };
+      return { ok: true, codigo, jugadorId: anfitrion.id, apodo: anfitrion.apodo, sala: vista(sala) };
     },
 
     unirse({ codigo, apodo }) {
@@ -205,7 +205,7 @@ export function crearSalas({
 
       const jugador = nuevoJugador(nombre.apodo);
       sala.jugadores.push(jugador);
-      return { ok: true, codigo: sala.codigo, jugadorId: jugador.id, sala: vista(sala) };
+      return { ok: true, codigo: sala.codigo, jugadorId: jugador.id, apodo: jugador.apodo, sala: vista(sala) };
     },
 
     // El anfitrión cambia la meta (solo mientras se espera). Como cambian las

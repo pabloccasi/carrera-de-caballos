@@ -18,6 +18,7 @@ export function mostrarPantalla(nombre) {
   $("pantalla-config").hidden = nombre !== "config";
   $("pantalla-carrera").hidden = nombre !== "carrera";
   $("pantalla-estadisticas").hidden = nombre !== "estadisticas";
+  $("pantalla-online").hidden = nombre !== "online";
 }
 
 // Botón de silencio: aria-pressed dice si el sonido está silenciado,
@@ -250,7 +251,8 @@ export function fijarDuracion(ms) {
 export function dibujarCarrera(carrera, podio, semilla) {
   $("info-ronda").textContent = `Ronda ${carrera.ronda}`;
   $("info-meta").textContent = `Meta: ${carrera.meta}`;
-  $("info-semilla").textContent = `Semilla: ${semilla}`;
+  // En el modo online la semilla es secreta hasta que termina la carrera.
+  $("info-semilla").textContent = semilla === null ? "Semilla: se revela al final" : `Semilla: ${semilla}`;
 
   const puestoDe = new Map(podio.map((p) => [p.jugador.id, p.puesto]));
 
@@ -294,4 +296,91 @@ export function actualizarBotones({ terminada, auto }) {
   $("btn-auto").disabled = terminada;
   $("btn-auto").textContent = auto ? "⏸ Pausar automático" : "▶ Modo automático";
   $("btn-auto").setAttribute("aria-pressed", String(auto));
+}
+
+// ---------- Online ----------
+
+const TEXTOS_CONEXION = {
+  desconectado: "Sin conexión con el servidor.",
+  conectando: "Conectando…",
+  conectado: "Conectado al servidor.",
+};
+
+// Recibe el estado del controlador (online.js) y dibuja la pantalla de entrada
+// o la sala de espera, según corresponda.
+export function dibujarOnline(estado) {
+  const { sala, apodo, conexion, mensaje } = estado;
+
+  $("online-estado").textContent = TEXTOS_CONEXION[conexion] ?? "";
+  $("online-errores").replaceChildren(...(mensaje ? [el("p", "", mensaje)] : []));
+  $("online-errores").hidden = !mensaje;
+
+  $("online-entrada").hidden = sala !== null;
+  $("online-sala").hidden = sala === null;
+  for (const id of ["form-crear-sala", "form-unirse"]) {
+    $(id).querySelector("button").disabled = conexion === "conectando";
+  }
+  if (!sala) return;
+
+  const yo = sala.jugadores.find((j) => j.apodo === apodo);
+  const esperando = sala.estado === "esperando";
+
+  $("sala-codigo").textContent = sala.codigo;
+  $("sala-meta").textContent = `Meta: ${sala.meta} puntos · ${sala.jugadores.length} de ${sala.maxJugadores} jugadores`;
+
+  $("sala-jugadores").replaceChildren(
+    ...sala.jugadores.map((j) => {
+      const item = el("li", j.conectado ? "" : "desconectado");
+      item.append(el("strong", "", j.apodo));
+      if (j.apodo === apodo) item.append(el("span", "etiqueta", "vos"));
+      if (j.anfitrion) item.append(el("span", "etiqueta", "👑 anfitrión"));
+      item.append(el("span", "etiqueta", !j.conectado ? "⚠️ sin conexión" : j.listo ? "✅ listo" : "⏳ esperando"));
+      return item;
+    })
+  );
+
+  $("form-meta").hidden = !(yo?.anfitrion && esperando);
+  $("btn-listo").hidden = !esperando;
+  $("btn-listo").textContent = yo?.listo ? "Ya no estoy listo" : "Estoy listo";
+  $("btn-listo").setAttribute("aria-pressed", String(Boolean(yo?.listo)));
+
+  $("sala-aviso").textContent =
+    sala.jugadores.length < 2
+      ? `Faltan jugadores: pasales el código ${sala.codigo}. Hacen falta al menos 2.`
+      : "La carrera arranca sola cuando todos están listos.";
+}
+
+export function leerEntradaOnline() {
+  return {
+    url: $("online-url").value,
+    apodo: $("online-apodo").value,
+    meta: Number($("online-meta").value),
+    codigo: $("online-codigo").value.trim().toUpperCase(),
+  };
+}
+
+export function cargarEntradaOnline({ url, apodo, meta }) {
+  $("online-url").value = url;
+  $("online-apodo").value = apodo;
+  $("online-meta").value = String(meta);
+}
+
+export const leerMetaDeSala = () => Number($("sala-meta-input").value);
+export const ponerMetaDeSala = (meta) => {
+  // No pisar lo que se está escribiendo.
+  if (document.activeElement !== $("sala-meta-input")) $("sala-meta-input").value = String(meta);
+};
+
+// La pantalla de carrera se usa en los dos modos: solo (con botones propios,
+// fichas y apuestas) y online (la maneja el servidor).
+export function modoCarrera(modo, { esAnfitrion = false, terminada = false, codigo = "" } = {}) {
+  const online = modo === "online";
+  $("botones-solo").hidden = online;
+  $("botones-online").hidden = !online;
+  $("btn-revancha").hidden = !(online && esAnfitrion && terminada);
+  if (online) {
+    $("info-saldo").textContent = `Sala ${codigo}`;
+    mostrarApuestaEnCurso(null);
+    mostrarResultadoApuesta(null);
+  }
 }

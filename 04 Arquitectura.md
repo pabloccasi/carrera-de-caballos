@@ -48,6 +48,20 @@ servidor/
 
 Es el mismo reparto que en el navegador: `salas.js` decide (como `motor.js`), `app.js` conecta (como `main.js`).
 
+## Archivos del cliente online (Fase 3)
+
+```text
+src/
+├── online.js      # controlador: conexión, sala, sesión guardada y reconexión (sin DOM)
+├── almacen.js     # ahora también sirve para sessionStorage
+├── pantalla.js    # + dibujarOnline() y modoCarrera('solo' | 'online')
+└── main.js        # + conecta los botones y reacciona a los cambios del controlador
+vendor/
+└── socket.io.esm.min.js   # cliente de Socket.IO copiado (se carga recién al jugar online)
+```
+
+`online.js` sigue el mismo patrón que el resto: no toca el DOM, recibe todo lo externo por parámetro (`crearSocket`, `almacen`, `alCambiar`) y por eso se prueba contra el servidor real en `tests/cliente-online.test.js`.
+
 ## Arquitectura online (Fase 3)
 
 ```mermaid

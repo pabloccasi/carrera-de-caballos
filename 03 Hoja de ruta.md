@@ -38,7 +38,7 @@ flowchart LR
 
 - [x] Fase 1 terminada
 - [x] Fase 2 terminada
-- [ ] Fase 3 terminada
+- [x] Fase 3 terminada
 - [ ] Fase 4 terminada
 
 Las tareas detalladas están en el [[05 Backlog]].

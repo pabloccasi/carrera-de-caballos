@@ -112,7 +112,18 @@ sequenceDiagram
 > - **Datos de afuera = no confiables:** los mensajes pueden no ser objetos o faltar el ack. Un test les manda 9 tipos de basura a los 7 mensajes. El tamaño máximo de un mensaje es 10 KB (`maxHttpBufferSize`).
 > - **Probar con clientes reales:** `tests/online.test.js` levanta un servidor y varios clientes Socket.IO de verdad (26 pruebas: carrera completa, desconexión en plena carrera, reconexión, pestañas duplicadas, sala llena...). Se corrió 3 veces seguidas para descartar tests inestables.
 > - **Límite de lo que prueban los tests:** al romper defensas a propósito, dos de tres roturas no fallaron ningún test porque son capas redundantes (la pestaña vieja ya tiene `socket.data` vacío, y el temporizador de una sala borrada se frena solo en el siguiente tick). Se dejaron igual como defensa en profundidad.
-> - **Qué falta:** todo esto corre en el servidor. Falta la parte del navegador: las pantallas para crear o unirse a una sala y guardar el id para reconectarse.
+> - **Qué faltaba:** la parte del navegador. Ya está (ver abajo).
+
+> [!tip] Lo que se aprendió (cliente en el navegador)
+> - **Mismo patrón que el resto:** `src/online.js` decide y no toca el DOM; `pantalla.js` dibuja; `main.js` conecta. Recibe `crearSocket` y el almacén por parámetro, así se prueba con el servidor real (17 tests en `tests/cliente-online.test.js`).
+> - **Cliente copiado en `vendor/`:** en vez de cargar un script desde la dirección que escriba la persona (eso sería ejecutar código ajeno), el cliente de Socket.IO viaja con el juego y se carga con `import()` recién al entrar a "Jugar online". Además funciona desde GitHub Pages.
+> - **`sessionStorage` y no `localStorage` para la sesión:** `sessionStorage` es por pestaña, así que dos pestañas son dos jugadores (se puede probar solo) y al recargar una pestaña se vuelve a su sala. La dirección del servidor y el apodo sí se recuerdan en `localStorage`.
+> - **No hace falta el evento `fin` en el cliente:** la vista de la sala ya trae podio y semilla, así que quien se reconecta tarde igual ve el final.
+> - **La semilla es secreta durante la carrera** y se muestra al terminar; los dos clientes ven la misma.
+> - **Pestañas duplicadas:** la vieja recibe `sesion-reemplazada`, pierde la sala y muestra un aviso.
+> - **Los datos guardados también son "de afuera":** la sesión se valida al leerla (un JSON corrupto o una URL tipo `javascript:` se ignoran).
+> - **Error de prueba, no de código:** una carrera con meta 300 dura ~50 s; la prueba esperaba 40 s y parecía un cuelgue. Antes de culpar al código, se calculó cuánto debía tardar.
+> - **Limitación:** se probó en Chromium de escritorio con dos pestañas, no en un celular real ni con otras personas por internet. Desde GitHub Pages (https) solo se puede conectar a `localhost` o a un servidor https: eso se resuelve al publicar el servidor en la Fase 4.
 
 ### 6. Tests
 - Tests del motor (siguen pasando).
@@ -120,13 +131,13 @@ sequenceDiagram
 
 ## Listo cuando
 
-- [ ] Dos navegadores distintos ven la misma carrera
-- [ ] Las salas se crean y se entra con código
-- [ ] Los números los tira el servidor, no el cliente
-- [ ] Un jugador desconectado puede volver
-- [ ] Están implementados `crear-sala`, `unirse`, `listo`, `estado` y `fin`
-- [ ] Hay tests del servidor y pasan
-- [ ] Las decisiones de servidor y usuarios están anotadas
+- [x] Dos navegadores distintos ven la misma carrera *(probado con dos pestañas de Chromium: mismo podio y misma semilla)*
+- [x] Las salas se crean y se entra con código
+- [x] Los números los tira el servidor, no el cliente
+- [x] Un jugador desconectado puede volver *(corte de red y recarga de página, probados)*
+- [x] Están implementados `crear-sala`, `unirse`, `listo`, `estado` y `fin`
+- [x] Hay tests del servidor y pasan
+- [x] Las decisiones de servidor y usuarios están anotadas *(D-006 y D-007; el hosting queda para la Fase 4)*
 
 > [!note] Para estudiar
 > Conceptos: HTTP vs WebSocket, eventos, salas (rooms), autoridad del servidor, estado compartido.

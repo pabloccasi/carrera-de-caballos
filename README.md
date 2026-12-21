@@ -24,7 +24,9 @@ src/sonido.js   efectos de sonido (Web Audio) y silencio
 src/historial.js carreras guardadas en localStorage (últimas 50)
 src/apuestas.js   fichas virtuales: pagos, validación y billetera (sin dinero real)
 src/estadisticas.js números a partir del historial (función pura)
-src/almacen.js  acceso seguro a localStorage
+src/almacen.js  acceso seguro a localStorage / sessionStorage
+src/online.js   cliente del multijugador: conexión, sala y reconexión (sin DOM)
+vendor/         cliente de Socket.IO copiado (ver vendor/LEEME.md)
 src/pantalla.js dibuja y lee del DOM
 src/main.js     conecta todo
 servidor/       servidor Node.js + Socket.IO (app.js lo arma, index.js lo arranca)
@@ -42,8 +44,14 @@ npm test            # corre los tests una vez
 npm run test:watch  # los vuelve a correr al guardar
 ```
 
-El multijugador online (en construcción, Fase 3) necesita además un servidor propio de Node.js:
+El multijugador online (Fase 3) necesita además un servidor propio de Node.js:
 
 ```bash
 npm run servidor    # http://localhost:3000/salud
 ```
+
+Para probarlo en tu compu: con el servidor y `npm start` andando, abrí
+http://localhost:8000 en **dos pestañas**, tocá "🌐 Jugar online" en cada una
+(dirección `http://localhost:3000`), creá una sala en una y entrá con el código
+en la otra. Cada pestaña es un jugador distinto. Para jugar con otras personas
+hace falta publicar el servidor (Fase 4).

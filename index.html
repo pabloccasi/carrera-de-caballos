@@ -13,6 +13,7 @@
 
     <!-- Pantalla 1: configuración -->
     <section id="pantalla-config">
+      <button id="btn-online" type="button" class="online-entrada">🌐 Jugar online con otras personas</button>
       <form id="form-config">
         <label class="campo">
           <span>Cantidad de jugadores</span>
@@ -73,6 +74,61 @@
       </section>
     </section>
 
+    <!-- Pantalla 4: jugar online (entrada y sala de espera) -->
+    <section id="pantalla-online" hidden>
+      <h2>Jugar online</h2>
+      <p id="online-estado" class="aclaracion" role="status"></p>
+      <div id="online-errores" class="errores" role="alert" hidden></div>
+
+      <div id="online-entrada">
+        <label class="campo">
+          <span>Dirección del servidor</span>
+          <input id="online-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://localhost:3000">
+        </label>
+        <label class="campo">
+          <span>Tu apodo (1 a 16 caracteres)</span>
+          <input id="online-apodo" type="text" maxlength="16" autocomplete="off">
+        </label>
+
+        <form id="form-crear-sala" class="caja-online">
+          <h3>Crear una sala</h3>
+          <label class="campo">
+            <span>Meta (puntos para llegar)</span>
+            <input id="online-meta" type="number" step="1">
+          </label>
+          <button type="submit" class="principal">Crear sala</button>
+        </form>
+
+        <form id="form-unirse" class="caja-online">
+          <h3>Unirme a una sala</h3>
+          <label class="campo">
+            <span>Código de la sala</span>
+            <input id="online-codigo" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+          <button type="submit" class="principal">Unirme</button>
+        </form>
+      </div>
+
+      <div id="online-sala" hidden>
+        <p class="codigo-sala">Código de la sala: <strong id="sala-codigo"></strong></p>
+        <p id="sala-meta"></p>
+        <ul id="sala-jugadores" class="jugadores-sala"></ul>
+        <p id="sala-aviso" class="aclaracion"></p>
+
+        <form id="form-meta" class="caja-online" hidden>
+          <label class="campo">
+            <span>Meta (solo la cambia quien creó la sala)</span>
+            <input id="sala-meta-input" type="number" step="1">
+          </label>
+          <button type="submit">Cambiar meta</button>
+        </form>
+
+        <button id="btn-listo" type="button" class="principal">Estoy listo</button>
+      </div>
+
+      <button id="btn-volver-online" type="button">← Volver al inicio</button>
+    </section>
+
     <!-- Pantalla 3: estadísticas -->
     <section id="pantalla-estadisticas" hidden>
       <h2>Estadísticas</h2>
@@ -104,10 +160,15 @@
 
       <div id="pista"></div>
 
-      <div class="botones">
+      <div id="botones-solo" class="botones">
         <button id="btn-proxima" type="button" class="principal">Próxima ronda</button>
         <button id="btn-auto" type="button" aria-pressed="false">▶ Modo automático</button>
         <button id="btn-nueva" type="button">Nueva carrera</button>
+      </div>
+
+      <div id="botones-online" class="botones" hidden>
+        <button id="btn-revancha" type="button" class="principal" hidden>Revancha</button>
+        <button id="btn-salir-carrera" type="button">Salir de la sala</button>
       </div>
 
       <div id="podio" class="podio" hidden></div>
