@@ -35,15 +35,35 @@ creado: 2026-12-21
 - Otros jugadores entran escribiendo el código.
 - Máximo 8 jugadores por sala (igual que en la [[Fase 1 - Ordenar y configurar|Fase 1]]).
 
+> [!tip] Lo que se aprendió (reglas en `servidor/salas.js`)
+> - **Separar reglas de red:** `salas.js` no sabe nada de Socket.IO. Se testea llamando funciones, como el motor. Después `app.js` solo conectará los mensajes con estas funciones.
+> - **Resultados sin excepciones:** cada función devuelve `{ ok: true, ... }` o `{ ok: false, error, mensaje }`, porque los datos que llegan de afuera pueden venir mal y eso no es un bug del servidor.
+> - **Un id secreto por jugador:** sirve para reconectarse (D-007) y por eso **nunca** sale en lo que se manda a todos. A los demás se los identifica por el apodo, único dentro de la sala. Un test comprueba que ningún id aparezca en la vista pública.
+> - **Vistas como copias:** `obtener()` devuelve una copia nueva, así que quien la reciba no puede modificar la sala real (también testeado).
+> - **Códigos de sala** de 5 caracteres sin `0`, `O`, `1`, `I` ni `L`, que se confunden al dictarlos.
+> - **Apodos:** sin espacios de más, de 1 a 16 caracteres (un emoji cuenta 1) y sin caracteres invisibles. Comparados sin distinguir mayúsculas.
+> - **Tope de salas** abiertas (500), para que nadie llene la memoria del servidor creando salas.
+> - **Cómo se probó que los tests sirven:** se rompieron 5 reglas a propósito (filtrar ids, mostrar la semilla, repetir apodos, saltear el tope de 8, expulsar en carrera) y cada rotura hizo fallar al menos un test. Es *mutation testing* hecho a mano.
+
 ### 3. El servidor tira los números
 - El cliente **nunca** genera avances. Solo avisa "estoy listo".
 - Cuando todos están listos, el servidor crea la carrera con una semilla y juega las rondas.
 - Así se evita la trampa ([[07 Riesgos]]).
 
+> [!tip] Lo que se aprendió
+> - `arrancar()` elige la **semilla en el servidor** y `avanzarRonda()` juega con el `motor.js` de siempre. Un test comprueba que la carrera de una sala da **exactamente** el mismo podio que el motor corrido directamente con esa semilla.
+> - La **semilla se oculta mientras la carrera corre** y se revela al terminar: con la semilla se podrían predecir todos los números que faltan.
+> - Los jugadores no mandan nada durante la carrera, así que una desconexión en pleno juego no la afecta: los caballos corren igual.
+
 ### 4. Reconexión
 - Cada jugador recibe un identificador al entrar y lo guarda en el navegador.
 - Si se cae y vuelve, usa ese identificador y recupera su lugar.
 - La sala espera un tiempo antes de sacar al jugador.
+
+> [!tip] Reglas ya escritas en `salas.js` (falta conectarlas con Socket.IO)
+> - `desconectar()` marca al jugador pero no lo saca; `reconectar()` le devuelve su lugar con su id secreto.
+> - `limpiar()` se llama cada tanto: en la espera saca a quien pasó los 30 segundos desconectado (y libera su apodo); en carrera no saca a nadie y solo borra la sala si **todos** se fueron.
+> - Si se va el anfitrión, pasa al primero que siga conectado.
 
 ### 5. Mensajes
 

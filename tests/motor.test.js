@@ -4,6 +4,7 @@ import { mulberry32 } from "../src/azar.js";
 import {
   LIMITES,
   validarConfig,
+  metaValida,
   crearCarrera,
   jugarRonda,
   calcularPodio,
@@ -175,5 +176,12 @@ test("funciona con cualquier cantidad de jugadores y meta válidas", () => {
     const lista = Array.from({ length: n }, (_, i) => `J${i}`);
     const c = correrHastaElFinal(crearCarrera({ nombres: lista, meta: 30 }), mulberry32(n));
     expect(calcularPodio(c)).toHaveLength(n);
+  }
+});
+
+test("metaValida acepta enteros dentro de los límites y rechaza el resto", () => {
+  for (const meta of [20, 100, 500]) expect(metaValida(meta), `meta=${meta}`).toBe(true);
+  for (const meta of [19, 501, 0, -1, 50.5, NaN, "100", null, undefined]) {
+    expect(metaValida(meta), `meta=${meta}`).toBe(false);
   }
 });

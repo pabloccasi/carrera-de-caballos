@@ -14,6 +14,11 @@ export const LIMITES = {
   avanceMax: 8,
 };
 
+// ¿La meta es un entero dentro de los límites? (la usa también el servidor)
+export function metaValida(meta) {
+  return Number.isInteger(meta) && meta >= LIMITES.metaMin && meta <= LIMITES.metaMax;
+}
+
 // Devuelve { ok, errores } sin tirar excepciones, para poder mostrar los
 // mensajes en pantalla.
 export function validarConfig({ nombres, meta }) {
@@ -30,11 +35,7 @@ export function validarConfig({ nombres, meta }) {
     );
   }
 
-  if (
-    !Number.isInteger(meta) ||
-    meta < LIMITES.metaMin ||
-    meta > LIMITES.metaMax
-  ) {
+  if (!metaValida(meta)) {
     errores.push(
       `La meta tiene que ser un número entero entre ${LIMITES.metaMin} y ${LIMITES.metaMax}.`
     );

@@ -37,6 +37,17 @@ carrera-de-caballos/
 
 Detalle de pasos: [[Fase 1 - Ordenar y configurar]].
 
+## Archivos del servidor (Fase 3)
+
+```text
+servidor/
+├── index.js    # arranca el servidor (npm run servidor)
+├── app.js      # arma Express + Socket.IO: conecta mensajes con salas.js
+└── salas.js    # REGLAS de las salas, sin Socket.IO (importa motor.js y azar.js)
+```
+
+Es el mismo reparto que en el navegador: `salas.js` decide (como `motor.js`), `app.js` conecta (como `main.js`).
+
 ## Arquitectura online (Fase 3)
 
 ```mermaid
