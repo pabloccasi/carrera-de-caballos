@@ -67,15 +67,23 @@ creado: 2026-12-21
 
 ### 5. Mensajes
 
+> [!info] Cómo se contestan los pedidos
+> El cliente manda cada pedido con una función de respuesta (el **ack**), y el servidor contesta ahí mismo con `{ ok: true, ... }` o `{ ok: false, error, mensaje }`. Por eso no hay un evento `sala-creada` aparte: la respuesta de `crear-sala` ya trae el código. Si el cliente no manda la función, los errores llegan por el evento `error`.
+
 | Mensaje | Dirección | Qué lleva | Para qué |
 |---|---|---|---|
-| `crear-sala` | cliente → servidor | apodo, configuración (meta, jugadores) | Crear una sala nueva |
-| `sala-creada` | servidor → cliente | código de sala, id de jugador | Confirmar y dar el código |
-| `unirse` | cliente → servidor | código, apodo | Entrar a una sala |
-| `listo` | cliente → servidor | código, id de jugador | Avisar que está listo para largar |
-| `estado` | servidor → clientes | posiciones, ronda, jugadores | Actualizar la pantalla en cada ronda |
-| `fin` | servidor → clientes | podio, semilla | Mostrar el resultado final |
-| `error` | servidor → cliente | mensaje | Avisar sala llena, código inexistente, etc. |
+| `crear-sala` | cliente → servidor | `{ apodo, meta }` | Crear una sala. Responde `{ codigo, jugadorId, sala }` |
+| `unirse` | cliente → servidor | `{ codigo, apodo }` | Entrar a una sala. Responde `{ codigo, jugadorId, sala }` |
+| `reconectar` | cliente → servidor | `{ codigo, jugadorId }` | Volver con el id secreto (o desde otra pestaña) |
+| `listo` | cliente → servidor | `{ listo }` (por defecto `true`) | Marcarse listo; cuando todos lo están, la carrera arranca sola |
+| `configurar` | cliente → servidor | `{ meta }` | Cambiar la meta (solo el anfitrión, mientras se espera) |
+| `nueva-carrera` | cliente → servidor | — | Revancha (solo el anfitrión, al terminar) |
+| `salir` | cliente → servidor | — | Irse de la sala |
+| `estado` | servidor → toda la sala | la vista de la sala | Cada vez que algo cambia y en cada ronda |
+| `fin` | servidor → toda la sala | `{ podio, semilla, rondas }` | Al terminar; recién acá se revela la semilla |
+| `error` | servidor → un cliente | `{ error, mensaje }` | Errores de pedidos sin ack, o `sesion-reemplazada` |
+
+Después de entrar, el cliente **no vuelve a mandar su `jugadorId`**: el servidor lo guarda en el socket (`socket.data`). Así nadie puede actuar en nombre de otro.
 
 ```mermaid
 sequenceDiagram
@@ -83,7 +91,7 @@ sequenceDiagram
     participant S as Servidor
     participant B as Jugador B
     A->>S: crear-sala
-    S-->>A: sala-creada (código)
+    S-->>A: respuesta con el código y el id
     B->>S: unirse (código)
     S-->>A: estado (lobby)
     A->>S: listo
@@ -95,6 +103,16 @@ sequenceDiagram
     S-->>A: fin (podio)
     S-->>B: fin (podio)
 ```
+
+> [!tip] Lo que se aprendió (cableado en `servidor/app.js`)
+> - **Quién es cada socket:** `socket.data` guarda `codigo` y `jugadorId` después de entrar. Se usa eso y no lo que mande el cliente.
+> - **Salas de Socket.IO:** `socket.join(codigo)` y `io.to(codigo).emit(...)` mandan solo a ese grupo. Un test con dos salas comprueba que no se mezclan.
+> - **El ritmo lo marca el servidor:** `setInterval` por sala, con una pausa inicial (`msAntesDeLargar`) para que los clientes muestren la largada. Todos los tiempos (`msPorRonda`, tolerancia, intervalo de limpieza) se reciben por parámetro, así los tests corren en milisegundos.
+> - **Pestañas duplicadas:** si alguien se reconecta desde otra pestaña, la vieja se desplaza (`sesion-reemplazada`) y su cierre posterior no cuenta como desconexión.
+> - **Datos de afuera = no confiables:** los mensajes pueden no ser objetos o faltar el ack. Un test les manda 9 tipos de basura a los 7 mensajes. El tamaño máximo de un mensaje es 10 KB (`maxHttpBufferSize`).
+> - **Probar con clientes reales:** `tests/online.test.js` levanta un servidor y varios clientes Socket.IO de verdad (26 pruebas: carrera completa, desconexión en plena carrera, reconexión, pestañas duplicadas, sala llena...). Se corrió 3 veces seguidas para descartar tests inestables.
+> - **Límite de lo que prueban los tests:** al romper defensas a propósito, dos de tres roturas no fallaron ningún test porque son capas redundantes (la pestaña vieja ya tiene `socket.data` vacío, y el temporizador de una sala borrada se frena solo en el siguiente tick). Se dejaron igual como defensa en profundidad.
+> - **Qué falta:** todo esto corre en el servidor. Falta la parte del navegador: las pantallas para crear o unirse a una sala y guardar el id para reconectarse.
 
 ### 6. Tests
 - Tests del motor (siguen pasando).

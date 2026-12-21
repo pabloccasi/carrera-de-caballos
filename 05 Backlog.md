@@ -33,11 +33,11 @@ Todas las tareas, agrupadas por fase. El detalle está en cada nota de fase.
 ## Fase 3 — [[Fase 3 - Multijugador online]]
 
 - [x] Servidor Node.js con Socket.IO
-- [ ] Salas con código — reglas listas en `servidor/salas.js`; falta conectarlas con Socket.IO
-- [ ] El servidor tira los números con `motor.js` — `avanzarRonda()` listo; falta el ritmo (temporizador) y el envío a los clientes
-- [ ] Mensajes: crear-sala, unirse, listo, estado, fin
-- [ ] Reconexión — reglas listas (`desconectar`, `reconectar`, `limpiar`); falta conectarlas con Socket.IO
-- [ ] Tests del servidor
+- [x] Salas con código (servidor) — falta la pantalla en el navegador
+- [x] El servidor tira los números con `motor.js`
+- [x] Mensajes: crear-sala, unirse, listo, estado, fin (más reconectar, configurar, nueva-carrera y salir)
+- [ ] Reconexión — el servidor está listo; falta que el navegador guarde el id y se reconecte solo
+- [x] Tests del servidor
 
 ## Fase 4 — [[Fase 4 - Publicar y escalar]]
 
