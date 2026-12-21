@@ -1,0 +1,15 @@
+{
+  "name": "carrera-de-caballos",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Juego de carreras de caballos (v2: código ordenado, con tests)",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  }
+}

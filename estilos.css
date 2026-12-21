@@ -1,0 +1,133 @@
+:root {
+  --fondo: #1d2b1f;
+  --panel: #27382a;
+  --pasto: #3b5c3f;
+  --texto: #f1f1e6;
+  --acento: #f2c14e;
+  --error: #ff8a80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 { text-align: center; }
+
+/* ---------- Formulario ---------- */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+input, select {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #567a5a;
+  background: #fff;
+  color: #111;
+}
+
+input[type="range"] { padding: 0; }
+
+button {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #567a5a;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+button.principal { background: var(--acento); color: #222; font-weight: bold; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.errores {
+  background: #4a2323;
+  border: 1px solid var(--error);
+  color: var(--error);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.errores p { margin: 0.2rem 0; }
+
+/* ---------- Carrera ---------- */
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: bold;
+}
+
+.fila { margin-bottom: 0.75rem; }
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+.puntos { opacity: 0.85; text-align: right; }
+
+.carril {
+  position: relative;
+  height: 2.6rem;
+  background: var(--pasto);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.caballo {
+  position: absolute;
+  top: 50%;
+  width: 2rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  /* El emoji 🐎 mira hacia la izquierda: lo damos vuelta para que mire a la meta. */
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.meta {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.podio {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 0.5rem 1rem 1rem;
+}
+.lista-podio { list-style: none; padding: 0; margin: 0; }
+.lista-podio li { padding: 0.3rem 0; }
+
+@media (max-width: 480px) {
+  .botones button { flex: 1 1 100%; }
+}

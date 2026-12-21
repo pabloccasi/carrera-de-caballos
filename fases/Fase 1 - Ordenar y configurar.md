@@ -62,7 +62,7 @@ const avance = 1 + Math.floor(azar() * 8);
 - Mostrar la semilla en pantalla para poder repetir una carrera.
 
 ### 5. Tests del motor
-Primero resolver la decisión pendiente **Vitest vs Jest** ([[06 Decisiones]]). Casos mínimos:
+Se usa **Vitest** ([[06 Decisiones#D-003 Vitest para los tests|D-003]]). Casos mínimos:
 - con la misma semilla, la carrera da el mismo resultado
 - el avance siempre está entre 1 y 8
 - llega primero el que pasa la meta antes

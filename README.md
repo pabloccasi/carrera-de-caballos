@@ -1,0 +1,35 @@
+# 🐎 Carrera de caballos
+
+Juego de carreras de caballos hecho con HTML, CSS y JavaScript (sin librerías).
+Empezó como práctica de Python en 1er año. Plan de escalado en las notas `00 Inicio.md` a `07 Riesgos.md`.
+
+## Reglas
+
+- De 2 a 8 jugadores. Cada ronda, cada caballo avanza de 1 a 8 puntos al azar.
+- Gana quien llegue a la meta (por defecto 100). Todos siguen corriendo hasta llegar.
+- El podio es por **orden de llegada** (D-001).
+- Si varios llegan en la misma ronda, va primero el de más puntos; con iguales puntos, **empatan** (D-002).
+- Cada carrera tiene una **semilla**: con la misma semilla sale la misma carrera.
+
+## Estructura
+
+```
+index.html      estructura de la página
+estilos.css     aspecto
+src/motor.js    reglas del juego (sin DOM)
+src/azar.js     azar con semilla (mulberry32)
+src/pantalla.js dibuja y lee del DOM
+src/main.js     conecta todo
+tests/          tests del motor y del azar
+```
+
+## Cómo usarlo
+
+Los módulos ES no andan abriendo el archivo con doble clic; hace falta un servidor local:
+
+```bash
+npm start        # http://localhost:8000
+npm install      # la primera vez (instala Vitest)
+npm test         # corre los tests una vez
+npm run test:watch  # los vuelve a correr al guardar
+```

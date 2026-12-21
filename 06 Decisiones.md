@@ -30,14 +30,21 @@ Para anotar una nueva usá [[Plantilla de decision]].
 > [!example] Ejemplo
 > Meta 100. En la misma ronda llegan A con 103, B con 101 y C con 103. Podio: A y C empatan en 1°, B es 3°.
 
+### D-003 Vitest para los tests
+
+- **Fecha:** 2026-12-21
+- **Estado:** ✅ tomada
+- **Decisión:** usar **Vitest** (no Jest) para los tests del motor, del azar y más adelante del servidor.
+- **Por qué:** es rápido, usa módulos ES sin configurar nada y tiene la misma forma de escribir tests que Jest (`test`, `expect`), así que lo que aprenda sirve para los dos.
+- **Afecta a:** `tests/`, `package.json` ([[Fase 1 - Ordenar y configurar]])
+
 ## Pendientes
 
 | Tema | Opciones | Se decide en |
 |---|---|---|
 | Servidor propio vs Supabase/Firebase | Node.js propio (aprendo más) vs servicio listo (menos trabajo) | [[Fase 3 - Multijugador online]] |
-| Vitest vs Jest | Vitest (más moderno, rápido con Vite) vs Jest (muy usado, más material) | [[Fase 1 - Ordenar y configurar]] |
 | Hosting del servidor | Render, Railway, Fly.io | [[Fase 4 - Publicar y escalar]] |
 | Registro de usuarios vs apodo | Cuenta con login vs solo elegir un apodo | [[Fase 3 - Multijugador online]] |
 
 > [!tip] Cómo decidir
-> Anotá opciones, ventajas y desventajas, y elegí con una fecha. Una decisión pendiente que no frena nada puede esperar; la de Vitest vs Jest hay que resolverla antes de escribir los primeros tests.
+> Anotá opciones, ventajas y desventajas, y elegí con una fecha. Una decisión pendiente que no frena nada puede esperar.
