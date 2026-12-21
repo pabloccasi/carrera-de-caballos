@@ -25,7 +25,7 @@ Que haya más para hacer y que sea más lindo jugar.
 
 - [x] Se configuran de 2 a 8 jugadores, la meta y la velocidad
 - [x] Hay animación y sonido (con botón de silencio)
-- [ ] El historial y las estadísticas se guardan entre sesiones — historial listo, faltan las estadísticas
+- [x] El historial y las estadísticas se guardan entre sesiones
 - [ ] Se puede apostar con fichas virtuales (sin dinero real)
 - [ ] Se juega cómodo en pantallas chicas y grandes (una sola web adaptativa con media queries)
 

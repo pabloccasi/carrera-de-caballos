@@ -43,10 +43,30 @@
 
       <section class="historial" aria-labelledby="titulo-historial">
         <h2 id="titulo-historial">Historial</h2>
+        <button id="btn-estadisticas" type="button">📊 Ver estadísticas</button>
         <p id="historial-vacio">Todavía no terminaste ninguna carrera.</p>
         <ol id="lista-historial" class="lista-historial"></ol>
         <button id="btn-borrar-historial" type="button" hidden>Borrar historial</button>
       </section>
+    </section>
+
+    <!-- Pantalla 3: estadísticas -->
+    <section id="pantalla-estadisticas" hidden>
+      <h2>Estadísticas</h2>
+      <p id="stats-vacio">Todavía no hay carreras en el historial. Jugá una y volvé.</p>
+
+      <div id="stats-contenido">
+        <div id="stats-tarjetas" class="tarjetas"></div>
+
+        <h3>Victorias por jugador</h3>
+        <ul id="stats-jugadores" class="stats-jugadores"></ul>
+        <p class="aclaracion">
+          Se calculan con las últimas 50 carreras del historial. Un jugador se
+          identifica por su nombre.
+        </p>
+      </div>
+
+      <button id="btn-volver-stats" type="button">← Volver</button>
     </section>
 
     <!-- Pantalla 2: carrera -->

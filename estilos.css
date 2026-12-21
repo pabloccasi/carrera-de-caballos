@@ -179,6 +179,44 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .entrada .resumen { opacity: 0.9; }
 .entrada .repetir { margin-top: 0.4rem; padding: 0.4rem 0.7rem; font-size: 0.9rem; }
 
+/* ---------- Estadísticas ---------- */
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+}
+.tarjeta-titulo { opacity: 0.8; font-size: 0.9rem; }
+.tarjeta-valor { font-size: 1.5rem; color: var(--acento); }
+.tarjeta-detalle { font-size: 0.8rem; opacity: 0.85; }
+
+.stats-jugadores { list-style: none; padding: 0; margin: 0 0 0.5rem; }
+.stat-jugador { margin-bottom: 0.7rem; }
+
+.barra {
+  height: 0.7rem;
+  background: var(--panel);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.relleno {
+  height: 100%;
+  background: var(--acento);
+  border-radius: 999px;
+}
+
+.aclaracion { font-size: 0.85rem; opacity: 0.75; }
+
 @media (max-width: 480px) {
   .botones button { flex: 1 1 100%; }
 }

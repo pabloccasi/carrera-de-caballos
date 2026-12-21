@@ -22,6 +22,7 @@ src/motor.js    reglas del juego (sin DOM)
 src/azar.js     azar con semilla (mulberry32)
 src/sonido.js   efectos de sonido (Web Audio) y silencio
 src/historial.js carreras guardadas en localStorage (últimas 50)
+src/estadisticas.js números a partir del historial (función pura)
 src/almacen.js  acceso seguro a localStorage
 src/pantalla.js dibuja y lee del DOM
 src/main.js     conecta todo

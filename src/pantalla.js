@@ -15,6 +15,7 @@ function el(etiqueta, clase, texto) {
 export function mostrarPantalla(nombre) {
   $("pantalla-config").hidden = nombre !== "config";
   $("pantalla-carrera").hidden = nombre !== "carrera";
+  $("pantalla-estadisticas").hidden = nombre !== "estadisticas";
 }
 
 // Botón de silencio: aria-pressed dice si el sonido está silenciado,
@@ -106,6 +107,59 @@ export function dibujarHistorial(entradas) {
 
   $("historial-vacio").hidden = entradas.length > 0;
   $("btn-borrar-historial").hidden = entradas.length === 0;
+}
+
+// ---------- Estadísticas ----------
+
+function formatearFecha(iso) {
+  return new Date(iso).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+}
+
+function tarjeta(titulo, valor, detalle) {
+  const t = el("div", "tarjeta");
+  t.append(el("span", "tarjeta-titulo", titulo), el("strong", "tarjeta-valor", valor));
+  if (detalle) t.append(el("span", "tarjeta-detalle", detalle));
+  return t;
+}
+
+function detalleCarrera(c) {
+  return `${formatearFecha(c.fecha)} · ${c.ganadores.join(" y ")} · semilla ${c.semilla}`;
+}
+
+// Recibe el resultado de calcularEstadisticas() y lo dibuja.
+export function dibujarEstadisticas(est) {
+  const vacio = est.carreras === 0;
+  $("stats-vacio").hidden = !vacio;
+  $("stats-contenido").hidden = vacio;
+  if (vacio) return;
+
+  $("stats-tarjetas").replaceChildren(
+    tarjeta("Carreras jugadas", String(est.carreras)),
+    tarjeta("Promedio de rondas", est.promedioRondas.toLocaleString("es-AR")),
+    tarjeta("Carrera más larga", `${est.masLarga.rondas} rondas`, detalleCarrera(est.masLarga)),
+    tarjeta("Carrera más corta", `${est.masCorta.rondas} rondas`, detalleCarrera(est.masCorta))
+  );
+
+  const maximo = Math.max(...est.jugadores.map((j) => j.victorias), 1);
+  $("stats-jugadores").replaceChildren(
+    ...est.jugadores.map((j) => {
+      const item = el("li", "stat-jugador");
+      const cabecera = el("div", "cabecera");
+      cabecera.append(el("strong", "", j.nombre));
+      const victorias = `${j.victorias} ${j.victorias === 1 ? "victoria" : "victorias"}`;
+      cabecera.append(
+        el("span", "puntos", `${victorias} de ${j.carreras} (${j.porcentaje}%)`)
+      );
+      // La barra es decoración: el dato real ya está escrito en el texto.
+      const barra = el("div", "barra");
+      barra.setAttribute("aria-hidden", "true");
+      const relleno = el("div", "relleno");
+      relleno.style.width = `${(j.victorias / maximo) * 100}%`;
+      barra.append(relleno);
+      item.append(cabecera, barra);
+      return item;
+    })
+  );
 }
 
 // ---------- Carrera ----------

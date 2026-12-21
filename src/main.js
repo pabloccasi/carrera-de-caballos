@@ -4,6 +4,7 @@
 import { mulberry32, semillaAleatoria } from "./azar.js";
 import { crearSonido } from "./sonido.js";
 import { crearHistorial, armarRegistro, ganadores } from "./historial.js";
+import { calcularEstadisticas } from "./estadisticas.js";
 import { LIMITES, crearCarrera, jugarRonda, calcularPodio, validarConfig } from "./motor.js";
 import {
   mostrarPantalla,
@@ -12,6 +13,7 @@ import {
   leerConfig,
   cargarConfig,
   dibujarHistorial,
+  dibujarEstadisticas,
   mostrarErrores,
   prepararPista,
   fijarDuracion,
@@ -158,6 +160,12 @@ $("btn-borrar-historial").addEventListener("click", () => {
     mostrarHistorial();
   }
 });
+$("btn-estadisticas").addEventListener("click", () => {
+  dibujarEstadisticas(calcularEstadisticas(historial.listar()));
+  mostrarPantalla("estadisticas");
+  window.scrollTo({ top: 0 });
+});
+$("btn-volver-stats").addEventListener("click", () => mostrarPantalla("config"));
 $("btn-silencio").addEventListener("click", () => {
   mostrarSilencio(sonido.alternarSilencio());
   sonido.sonarAvance(); // se escucha solo si se acaba de reactivar

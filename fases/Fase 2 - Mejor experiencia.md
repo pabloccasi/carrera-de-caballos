@@ -52,6 +52,13 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - Victorias por jugador, promedio de rondas, carrera más larga y más corta.
 - Se calculan a partir del historial.
 
+> [!tip] Lo que se aprendió
+> - `calcularEstadisticas(registros)` en `src/estadisticas.js` es una **función pura**: recibe la lista y devuelve números, sin leer `localStorage` ni tocar el DOM. Por eso se testea con registros armados a mano.
+> - Se aplicó la regla D-002: si hay empate en el 1° puesto, **cada uno suma una victoria**.
+> - Un jugador se identifica por su **nombre** (sin distinguir mayúsculas ni espacios). Los nombres por defecto ("Caballo 1") se mezclan entre carreras. Es una limitación hasta resolver la decisión pendiente de *registro de usuarios vs apodo* ([[06 Decisiones]]).
+> - Las estadísticas se calculan con las últimas 50 carreras, porque el historial guarda solo esas.
+> - Para verificar la pantalla se jugaron 3 carreras por la interfaz y se compararon los números con un cálculo hecho aparte con el motor y las mismas semillas.
+
 ### 5. Apuestas con fichas virtuales
 
 > [!danger] Sin dinero real
@@ -77,7 +84,7 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - [x] Los caballos se mueven con animación suave
 - [x] El sonido se puede silenciar y se recuerda
 - [x] El historial sobrevive a cerrar la pestaña
-- [ ] Hay una pantalla de estadísticas con datos correctos
+- [x] Hay una pantalla de estadísticas con datos correctos
 - [ ] Las apuestas usan solo fichas virtuales y está aclarado
 - [ ] La misma página se adapta a pantallas chicas y grandes con media queries, sin versión aparte
 - [ ] Los tests de la Fase 1 siguen pasando
