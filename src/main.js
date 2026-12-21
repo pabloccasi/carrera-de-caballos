@@ -8,6 +8,8 @@ import {
   dibujarCamposNombres,
   leerConfig,
   mostrarErrores,
+  prepararPista,
+  fijarDuracion,
   dibujarCarrera,
   mostrarPodio,
   actualizarBotones,
@@ -15,6 +17,10 @@ import {
 
 // Velocidad 1 (lenta) a 5 (rápida) => milisegundos entre rondas.
 const MS_POR_VELOCIDAD = { 1: 1500, 2: 1000, 3: 600, 4: 300, 5: 150 };
+
+// Duración de la animación de cada avance (ms).
+const DURACION_MANUAL_MS = 450;
+const DURACION_MAX_MS = 600;
 
 let carrera = null;
 let azar = null;
@@ -45,8 +51,11 @@ function detenerAuto() {
 function alternarAuto() {
   if (temporizador !== null) {
     detenerAuto();
+    fijarDuracion(DURACION_MANUAL_MS);
   } else {
-    temporizador = setInterval(proximaRonda, MS_POR_VELOCIDAD[velocidadElegida]);
+    const ms = MS_POR_VELOCIDAD[velocidadElegida];
+    fijarDuracion(Math.min(ms * 0.8, DURACION_MAX_MS)); // que termine antes de la próxima ronda
+    temporizador = setInterval(proximaRonda, ms);
   }
   refrescar();
 }
@@ -72,6 +81,8 @@ function largar(evento) {
   carrera = crearCarrera({ nombres: config.nombres, meta: config.meta });
 
   mostrarPantalla("carrera");
+  prepararPista(carrera);
+  fijarDuracion(DURACION_MANUAL_MS);
   refrescar();
 }
 

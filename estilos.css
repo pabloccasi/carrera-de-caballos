@@ -96,14 +96,33 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   overflow: hidden;
 }
 
+/* Capa del mismo ancho que el carril. Se corre a la derecha con transform
+   (más fluido que mover `left`). Dentro de translateX, el 100% es el ancho
+   de esta capa, o sea el del carril. Se resta el ancho del caballo (2rem)
+   para que al llegar a --avance: 1 el caballo quede pegado a la meta. */
+.recorrido {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--avance, 0) * (100% - 2rem)));
+  transition: transform var(--duracion, 450ms) ease-in-out;
+}
+
 .caballo {
   position: absolute;
   top: 50%;
+  left: 0;
   width: 2rem;
   font-size: 1.6rem;
   line-height: 1;
   /* El emoji 🐎 mira hacia la izquierda: lo damos vuelta para que mire a la meta. */
   transform: translateY(-50%) scaleX(-1);
+}
+
+.fila.llego .caballo { filter: drop-shadow(0 0 4px var(--acento)); }
+
+/* Si la persona pidió menos movimiento en su sistema, sin animación. */
+@media (prefers-reduced-motion: reduce) {
+  .recorrido { transition: none; }
 }
 
 .meta {

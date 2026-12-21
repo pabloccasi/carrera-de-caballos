@@ -61,36 +61,58 @@ export function mostrarErrores(errores) {
 
 // ---------- Carrera ----------
 
+// Referencias a las filas de la pista. Se crean UNA vez por carrera
+// (prepararPista) y después solo se actualizan. Si se borraran y volvieran
+// a crear en cada ronda, la transición de CSS no tendría nada que animar.
+let filas = [];
+
+export function prepararPista(carrera) {
+  const pista = $("pista");
+  pista.replaceChildren();
+  filas = carrera.jugadores.map((j) => {
+    const fila = el("div", "fila");
+
+    const cabecera = el("div", "cabecera");
+    cabecera.append(el("strong", "", j.nombre));
+    const estado = el("span", "puntos");
+    cabecera.append(estado);
+
+    const carril = el("div", "carril");
+    // La capa .recorrido ocupa todo el carril y es la que se desplaza
+    // (transform); el caballo va adentro, dado vuelta para mirar a la meta.
+    const recorrido = el("div", "recorrido");
+    recorrido.style.setProperty("--avance", "0");
+    recorrido.append(el("span", "caballo", "🐎"));
+    carril.append(recorrido, el("span", "meta", "🏁"));
+
+    fila.append(cabecera, carril);
+    pista.append(fila);
+    return { estado, recorrido, fila };
+  });
+}
+
+// Cuánto dura la animación de cada avance, en milisegundos.
+export function fijarDuracion(ms) {
+  $("pista").style.setProperty("--duracion", `${ms}ms`);
+}
+
 export function dibujarCarrera(carrera, podio, semilla) {
   $("info-ronda").textContent = `Ronda ${carrera.ronda}`;
   $("info-meta").textContent = `Meta: ${carrera.meta}`;
   $("info-semilla").textContent = `Semilla: ${semilla}`;
 
   const puestoDe = new Map(podio.map((p) => [p.jugador.id, p.puesto]));
-  const pista = $("pista");
-  pista.replaceChildren();
 
-  for (const j of carrera.jugadores) {
-    const fila = el("div", "fila");
-
-    const cabecera = el("div", "cabecera");
-    cabecera.append(el("strong", "", j.nombre));
-    const estado =
+  carrera.jugadores.forEach((j, i) => {
+    const { estado, recorrido, fila } = filas[i];
+    estado.textContent =
       j.llegada === null
         ? `${j.puntos} / ${carrera.meta}`
         : `${j.puntos} · llegó en la ronda ${j.llegada} (${puestoDe.get(j.id)}°)`;
-    cabecera.append(el("span", "puntos", estado));
-
-    const carril = el("div", "carril");
-    const avance = Math.min(j.puntos / carrera.meta, 1);
-    const caballo = el("span", "caballo", "🐎");
-    // 0 = pegado al inicio, 1 = pegado a la meta (restando el ancho del caballo)
-    caballo.style.left = `calc((100% - 2rem) * ${avance})`;
-    carril.append(caballo, el("span", "meta", "🏁"));
-
-    fila.append(cabecera, carril);
-    pista.append(fila);
-  }
+    // 0 = al inicio, 1 = en la meta. El CSS convierte esto en desplazamiento.
+    recorrido.style.setProperty("--avance", String(Math.min(j.puntos / carrera.meta, 1)));
+    fila.classList.toggle("llego", j.llegada !== null);
+  });
 }
 
 export function mostrarPodio(podio) {

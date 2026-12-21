@@ -23,7 +23,7 @@ Todas las tareas, agrupadas por fase. El detalle está en cada nota de fase.
 
 ## Fase 2 — [[Fase 2 - Mejor experiencia]]
 
-- [ ] Animación del avance de los caballos
+- [x] Animación del avance de los caballos
 - [ ] Sonido con botón de silencio
 - [ ] Guardar historial en `localStorage`
 - [ ] Pantalla de estadísticas

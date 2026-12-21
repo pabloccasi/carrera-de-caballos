@@ -15,6 +15,10 @@ creado: 2026-12-21
 - Mover los caballos con transiciones de CSS (`transform` + `transition`) en vez de saltos.
 - Respetar la preferencia `prefers-reduced-motion`.
 
+> [!tip] Lo que se aprendió
+> Una transición solo anima un elemento que **ya existe** y cambia de valor. Antes la pista se borraba y se volvía a crear en cada ronda, y por eso no había nada que animar. Ahora `prepararPista()` crea las filas una vez y `dibujarCarrera()` solo cambia `--avance`. Ver `src/pantalla.js` y `estilos.css` (`.recorrido`).
+> En modo automático la duración de la animación es el 80 % del tiempo entre rondas (máximo 600 ms), para que termine antes de la siguiente.
+
 ### 2. Sonido con silencio
 - Sonidos cortos: largada, avance, llegada.
 - Botón de **silencio** visible y que se recuerde la elección.
@@ -56,7 +60,7 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 
 ## Listo cuando
 
-- [ ] Los caballos se mueven con animación suave
+- [x] Los caballos se mueven con animación suave
 - [ ] El sonido se puede silenciar y se recuerda
 - [ ] El historial sobrevive a cerrar la pestaña
 - [ ] Hay una pantalla de estadísticas con datos correctos
