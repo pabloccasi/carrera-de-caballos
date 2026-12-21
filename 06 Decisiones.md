@@ -59,13 +59,31 @@ Para anotar una nueva usá [[Plantilla de decision]].
 - **Por qué:** es una forma de practicar estado persistente y reglas con números, sin riesgo de que parezca juego con plata ([[07 Riesgos]]). Con semilla fija ya se sabría el resultado repitiendo la carrera.
 - **Afecta a:** `src/apuestas.js` y su pantalla ([[Fase 2 - Mejor experiencia]]).
 
+### D-006 Servidor propio (Node.js + Socket.IO)
+
+- **Fecha:** 2026-12-21
+- **Estado:** ✅ tomada
+- **Decisión:** hacer el multijugador con un **servidor propio** en Node.js + Socket.IO, y no con Supabase ni Firebase.
+- **Por qué:** el objetivo es **aprender**: salas, eventos, estado compartido y reconexión son justo lo que se estudia. Además el servidor puede **reusar `motor.js` y `azar.js`** tal cual, así las reglas están en un solo lugar.
+- **Contra:** hay que hospedarlo y mantenerlo (ver el hosting, que sigue pendiente). Con un servicio listo habría menos trabajo, pero se aprende menos.
+- **Afecta a:** [[Fase 3 - Multijugador online]] y [[Fase 4 - Publicar y escalar]].
+
+### D-007 Apodos, sin registro de usuarios
+
+- **Fecha:** 2026-12-21
+- **Estado:** ✅ tomada
+- **Decisión:** se entra con un **apodo**, sin cuenta, sin contraseña y sin mail.
+  - El apodo se limpia (sin espacios de más), tiene de 1 a 16 caracteres y **no puede repetirse dentro de la misma sala** (sin distinguir mayúsculas).
+  - Para **reconectarse**, el navegador guarda un identificador al azar que el servidor entrega al entrar. Ese identificador es lo que identifica a la persona, no el apodo.
+- **Por qué:** es lo más simple para empezar y no hay datos personales que cuidar.
+- **Consecuencias:** cualquiera puede usar el apodo de otro (en salas distintas). No hay ranking global confiable por persona: en la [[Fase 4 - Publicar y escalar|Fase 4]] el ranking será por apodo. Las **fichas y apuestas** quedan fuera de la Fase 3 (hoy viven en el navegador y no sirven para jugar online).
+- **Se podría cambiar después:** agregar cuentas más adelante sin rehacer las salas.
+
 ## Pendientes
 
 | Tema | Opciones | Se decide en |
 |---|---|---|
-| Servidor propio vs Supabase/Firebase | Node.js propio (aprendo más) vs servicio listo (menos trabajo) | [[Fase 3 - Multijugador online]] |
 | Hosting del servidor | Render, Railway, Fly.io | [[Fase 4 - Publicar y escalar]] |
-| Registro de usuarios vs apodo | Cuenta con login vs solo elegir un apodo | [[Fase 3 - Multijugador online]] |
 
 > [!tip] Cómo decidir
 > Anotá opciones, ventajas y desventajas, y elegí con una fecha. Una decisión pendiente que no frena nada puede esperar.

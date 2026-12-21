@@ -9,11 +9,11 @@ creado: 2026-12-21
 
 **Objetivo:** que varias personas, desde navegadores distintos, corran la misma carrera. Arquitectura en [[04 Arquitectura]].
 
-> [!warning] Decisiones pendientes antes de arrancar
-> - **Servidor propio vs Supabase/Firebase** (en este plan sigo con Node.js + Socket.IO para aprender)
-> - **Registro de usuarios vs apodo** (para empezar alcanza con el apodo)
+> [!success] Decisiones tomadas
+> - **Servidor propio** con Node.js + Socket.IO: [[06 Decisiones#D-006 Servidor propio (Node.js + Socket.IO)|D-006]]
+> - **Apodos, sin registro**: [[06 Decisiones#D-007 Apodos, sin registro de usuarios|D-007]]
 >
-> Anotalas en [[06 Decisiones]].
+> Sigue pendiente el hosting del servidor, que se decide en la [[Fase 4 - Publicar y escalar|Fase 4]]. En esta fase todo corre en tu compu.
 
 ## Pasos
 
