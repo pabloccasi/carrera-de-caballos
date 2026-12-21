@@ -46,6 +46,19 @@ Para anotar una nueva usá [[Plantilla de decision]].
 - **Por qué:** mantener dos versiones duplica el trabajo y los bugs; con una sola web alcanza para empezar.
 - **Afecta a:** `estilos.css` ([[Fase 2 - Mejor experiencia]], paso 6). La idea de PWA queda para después ([[Fase 4 - Publicar y escalar]]).
 
+### D-005 Apuestas con fichas virtuales
+
+- **Fecha:** 2026-12-21
+- **Estado:** ✅ tomada
+- **Decisión:**
+  - Las fichas son **virtuales**: sin dinero real, sin compra, sin canje ni retiro. Hay un aviso fijo en pantalla.
+  - Saldo inicial de **100 fichas**, guardado en `localStorage`. Si llega a 0 se reinicia en 100.
+  - Una apuesta **opcional** por carrera, a un solo caballo, antes de largar. Se descuenta al largar.
+  - **1° puesto:** devuelve lo apostado × cantidad de jugadores (el pago justo si todos tienen la misma chance). **2° puesto**, solo con 4 o más jugadores: recupera lo apostado. **Otro puesto:** pierde lo apostado. Un empate en el 1° puesto paga como 1° a todos los empatados (D-002).
+  - **Con semilla fija no se puede apostar.**
+- **Por qué:** es una forma de practicar estado persistente y reglas con números, sin riesgo de que parezca juego con plata ([[07 Riesgos]]). Con semilla fija ya se sabría el resultado repitiendo la carrera.
+- **Afecta a:** `src/apuestas.js` y su pantalla ([[Fase 2 - Mejor experiencia]]).
+
 ## Pendientes
 
 | Tema | Opciones | Se decide en |

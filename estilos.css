@@ -160,6 +160,32 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .lista-podio { list-style: none; padding: 0; margin: 0; }
 .lista-podio li { padding: 0.3rem 0; }
 
+/* ---------- Apuestas ---------- */
+
+.apuesta {
+  border: 1px solid #567a5a;
+  border-radius: 8px;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.9rem 0.3rem;
+}
+.apuesta:disabled { opacity: 0.55; }
+
+.aviso {
+  background: #4a3d12;
+  border-left: 4px solid var(--acento);
+  border-radius: 4px;
+  padding: 0.5rem 0.7rem;
+  margin: 0.3rem 0 0.7rem;
+  font-size: 0.9rem;
+}
+
+.resultado-apuesta {
+  background: var(--panel);
+  border-left: 4px solid var(--acento);
+  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+}
+
 /* ---------- Historial ---------- */
 
 .historial {

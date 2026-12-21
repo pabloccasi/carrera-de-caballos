@@ -14,7 +14,7 @@ creado: 2026-12-21
 | **Romper lo que anda** | Al refactorizar, dejo de cumplir reglas como [[06 Decisiones#D-002 Llegadas en la misma ronda\|D-002]] | Tests del motor antes de tocar nada; commits chicos en git |
 | **Bugs no reproducibles** | "Una vez falló y no sé por qué" | Azar con semilla: guardo la semilla y repito la carrera ([[Fase 1 - Ordenar y configurar]]) |
 | **Costos** | Hosting, base de datos o Redis empiezan a cobrar | Usar planes gratis al principio, poner límites y revisar la factura ([[Fase 4 - Publicar y escalar]]) |
-| **Apuestas que parezcan juego con plata** | Se confunden con apuestas reales o con juego de azar | Solo fichas virtuales, sin compra con dinero ni retiro; aclararlo en pantalla ([[Fase 2 - Mejor experiencia]]) |
+| **Apuestas que parezcan juego con plata** | Se confunden con apuestas reales o con juego de azar | Solo fichas virtuales, sin compra con dinero ni retiro; aclararlo en pantalla ([[Fase 2 - Mejor experiencia]]). ✅ Hecho: aviso fijo en el bloque de apuestas, sin compra ni canje, y sin apuestas con semilla fija |
 | **Querer hacer todo junto** | Empiezo 5 cosas, no termino ninguna y me canso | Una fase a la vez; no avanzar sin completar "Listo cuando" ([[03 Hoja de ruta]]) |
 
 > [!danger] Apuestas

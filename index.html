@@ -36,6 +36,29 @@
           <input id="semilla" type="number" min="0" step="1" placeholder="al azar">
         </label>
 
+        <fieldset id="apuesta" class="apuesta">
+          <legend>🪙 Apuesta con fichas virtuales (opcional)</legend>
+          <p class="aviso">
+            Las fichas son <strong>virtuales</strong>: no valen dinero, no se compran,
+            no se canjean ni se pueden convertir en dinero real. Es solo parte del juego.
+          </p>
+          <p>Tus fichas: <strong id="saldo-config"></strong></p>
+
+          <label class="campo">
+            <span>Caballo</span>
+            <select id="apuesta-caballo"></select>
+          </label>
+          <label class="campo">
+            <span>Fichas a apostar (0 = no apuesto)</span>
+            <input id="apuesta-monto" type="number" min="0" step="1" value="0">
+          </label>
+          <p id="apuesta-info" class="aclaracion"></p>
+        </fieldset>
+        <p id="apuesta-bloqueada" class="aclaracion" hidden>
+          🔒 Con una semilla fija no se puede apostar: si se repite una carrera,
+          ya se sabría quién gana. Borrá la semilla para apostar.
+        </p>
+
         <div id="errores" class="errores" role="alert" hidden></div>
 
         <button type="submit" class="principal">Largar</button>
@@ -75,6 +98,8 @@
         <span id="info-ronda"></span>
         <span id="info-meta"></span>
         <span id="info-semilla"></span>
+        <span id="info-saldo"></span>
+        <span id="info-apuesta" hidden></span>
       </div>
 
       <div id="pista"></div>
@@ -86,6 +111,7 @@
       </div>
 
       <div id="podio" class="podio" hidden></div>
+      <p id="resultado-apuesta" class="resultado-apuesta" role="status" hidden></p>
     </section>
   </main>
 

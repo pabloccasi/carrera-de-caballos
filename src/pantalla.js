@@ -3,6 +3,8 @@
 // Se usa textContent (y no innerHTML) para que un nombre como "<b>hola</b>"
 // se vea como texto y no se ejecute como HTML.
 
+import { describirPagos } from "./apuestas.js";
+
 const $ = (id) => document.getElementById(id);
 
 function el(etiqueta, clase, texto) {
@@ -62,6 +64,10 @@ export function leerConfig() {
     meta: Number($("meta").value),
     velocidad: Number($("velocidad").value),
     semilla: textoSemilla === "" ? null : Number(textoSemilla),
+    apuesta: {
+      monto: Number($("apuesta-monto").value),
+      indice: Number($("apuesta-caballo").value),
+    },
   };
 }
 
@@ -82,7 +88,49 @@ export function cargarConfig({ nombres, meta, semilla }) {
     });
   $("meta").value = String(meta);
   $("semilla").value = String(semilla);
+  actualizarOpcionesApuesta();
+  bloquearApuesta(true); // la carrera tiene semilla fija
   mostrarErrores([]);
+}
+
+// ---------- Apuestas ----------
+
+export function mostrarSaldo(saldo) {
+  $("saldo-config").textContent = String(saldo);
+  $("info-saldo").textContent = `Fichas: ${saldo}`;
+  $("apuesta-monto").max = String(saldo);
+}
+
+// El menú de caballos copia los nombres que se están escribiendo.
+export function actualizarOpcionesApuesta() {
+  const select = $("apuesta-caballo");
+  const elegido = select.value;
+  const inputs = [...$("nombres").querySelectorAll("input")];
+  select.replaceChildren(
+    ...inputs.map(
+      (input, i) => new Option(`${i + 1}. ${input.value.trim() || `Caballo ${i + 1}`}`, String(i))
+    )
+  );
+  if (elegido !== "" && Number(elegido) < inputs.length) select.value = elegido;
+  $("apuesta-info").textContent = describirPagos(inputs.length);
+}
+
+export function bloquearApuesta(bloqueada) {
+  $("apuesta").disabled = bloqueada;
+  $("apuesta-bloqueada").hidden = !bloqueada;
+  if (bloqueada) $("apuesta-monto").value = "0";
+}
+
+export function mostrarApuestaEnCurso(texto) {
+  const caja = $("info-apuesta");
+  caja.textContent = texto ?? "";
+  caja.hidden = !texto;
+}
+
+export function mostrarResultadoApuesta(texto) {
+  const caja = $("resultado-apuesta");
+  caja.textContent = texto ?? "";
+  caja.hidden = !texto;
 }
 
 // ---------- Historial ----------

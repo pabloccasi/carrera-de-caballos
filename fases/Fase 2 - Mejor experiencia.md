@@ -68,6 +68,16 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - Si el saldo llega a 0, se reinicia.
 - Guardar el saldo en `localStorage`.
 
+> [!info] Cómo quedó
+> Las reglas completas están en [[06 Decisiones#D-005 Apuestas con fichas virtuales|D-005]]. Saldo inicial de 100 fichas, una apuesta opcional por carrera, y no se puede apostar con semilla fija.
+
+> [!tip] Lo que se aprendió
+> - Las reglas de plata viven en `src/apuestas.js` (sin DOM) y tienen 22 tests: pagos, validación, billetera y textos. Lo difícil de equivocarse es el dinero, y por eso se testea más.
+> - El saldo que viene de `localStorage` es **texto no confiable**: si está roto, negativo, en cero o absurdamente grande, se vuelve a 100.
+> - La apuesta se descuenta **al largar** y se cobra al terminar. Así cerrar la pestaña a mitad de carrera no sirve para "recuperar" una apuesta perdida.
+> - Si se pudiera apostar repitiendo una semilla, se sabría quién gana: es el riesgo de "trampa con el azar" de [[07 Riesgos]] aplicado a las apuestas. Por eso con semilla fija el bloque de apuestas se deshabilita.
+> - Se verificó en el navegador comparando el saldo real con un cálculo independiente (el motor con la semilla que muestra la pantalla) en 4 carreras.
+
 ### 6. Diseño adaptativo (responsive)
 
 > [!note] Sin versión aparte para celulares
@@ -85,7 +95,7 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - [x] El sonido se puede silenciar y se recuerda
 - [x] El historial sobrevive a cerrar la pestaña
 - [x] Hay una pantalla de estadísticas con datos correctos
-- [ ] Las apuestas usan solo fichas virtuales y está aclarado
+- [x] Las apuestas usan solo fichas virtuales y está aclarado
 - [ ] La misma página se adapta a pantallas chicas y grandes con media queries, sin versión aparte
 - [ ] Los tests de la Fase 1 siguen pasando
 

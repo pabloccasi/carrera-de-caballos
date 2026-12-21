@@ -5,6 +5,7 @@ import { mulberry32, semillaAleatoria } from "./azar.js";
 import { crearSonido } from "./sonido.js";
 import { crearHistorial, armarRegistro, ganadores } from "./historial.js";
 import { calcularEstadisticas } from "./estadisticas.js";
+import { crearBilletera, validarApuesta, describirResultado } from "./apuestas.js";
 import { LIMITES, crearCarrera, jugarRonda, calcularPodio, validarConfig } from "./motor.js";
 import {
   mostrarPantalla,
@@ -15,6 +16,11 @@ import {
   dibujarHistorial,
   dibujarEstadisticas,
   mostrarErrores,
+  mostrarSaldo,
+  actualizarOpcionesApuesta,
+  bloquearApuesta,
+  mostrarApuestaEnCurso,
+  mostrarResultadoApuesta,
   prepararPista,
   fijarDuracion,
   dibujarCarrera,
@@ -31,12 +37,14 @@ const DURACION_MAX_MS = 600;
 
 const sonido = crearSonido();
 const historial = crearHistorial();
+const billetera = crearBilletera();
 
 let carrera = null;
 let azar = null;
 let semilla = null;
 let temporizador = null;
 let velocidadElegida = 3;
+let apuestaActual = null; // { monto, indice, nombre } mientras dura la carrera
 
 const $ = (id) => document.getElementById(id);
 
@@ -74,8 +82,22 @@ function proximaRonda() {
   if (carrera.terminada && !yaEstabaTerminada) {
     historial.agregar(armarRegistro({ carrera, podio: calcularPodio(carrera), semilla }));
     mostrarHistorial();
+    liquidarApuesta();
   }
   refrescar();
+}
+
+// Cobra o pierde la apuesta según el puesto en que terminó el caballo elegido.
+function liquidarApuesta() {
+  if (!apuestaActual) return;
+  const { monto, indice, nombre } = apuestaActual;
+  const puesto = calcularPodio(carrera).find((p) => p.jugador.id === indice).puesto;
+  const r = billetera.liquidar({ monto, puesto, cantidadJugadores: carrera.jugadores.length });
+  mostrarResultadoApuesta(
+    describirResultado({ nombre, monto, puesto, pago: r.pago, saldo: r.saldo, reiniciado: r.reiniciado })
+  );
+  mostrarSaldo(r.saldo);
+  apuestaActual = null;
 }
 
 function detenerAuto() {
@@ -107,6 +129,18 @@ function largar(evento) {
   ) {
     errores.push("La semilla tiene que ser un número entero positivo.");
   }
+  // Con semilla fija no se apuesta (se sabría el resultado repitiendo la carrera).
+  const quiereApostar = config.semilla === null && config.apuesta.monto !== 0;
+  if (quiereApostar) {
+    errores.push(
+      ...validarApuesta({
+        monto: config.apuesta.monto,
+        saldo: billetera.saldo,
+        indice: config.apuesta.indice,
+        cantidadJugadores: config.nombres.length,
+      }).errores
+    );
+  }
   mostrarErrores(errores);
   if (errores.length > 0) return;
 
@@ -114,6 +148,22 @@ function largar(evento) {
   azar = mulberry32(semilla);
   velocidadElegida = config.velocidad;
   carrera = crearCarrera({ nombres: config.nombres, meta: config.meta });
+
+  // La apuesta se descuenta ahora; se cobra (o se pierde) al terminar.
+  apuestaActual = null;
+  if (quiereApostar) {
+    billetera.apostar(config.apuesta.monto);
+    apuestaActual = {
+      monto: config.apuesta.monto,
+      indice: config.apuesta.indice,
+      nombre: carrera.jugadores[config.apuesta.indice].nombre,
+    };
+  }
+  mostrarSaldo(billetera.saldo);
+  mostrarApuestaEnCurso(
+    apuestaActual ? `Apuesta: ${apuestaActual.monto} fichas a ${apuestaActual.nombre}` : null
+  );
+  mostrarResultadoApuesta(null);
 
   mostrarPantalla("carrera");
   sonido.sonarLargada(); // sale de un clic, así que el navegador deja sonar
@@ -123,6 +173,13 @@ function largar(evento) {
 }
 
 function nuevaCarrera() {
+  if (
+    apuestaActual &&
+    !confirm(`Si salís ahora perdés la apuesta de ${apuestaActual.monto} fichas. ¿Salir igual?`)
+  ) {
+    return;
+  }
+  apuestaActual = null;
   detenerAuto();
   mostrarPantalla("config");
 }
@@ -140,7 +197,12 @@ $("meta").min = LIMITES.metaMin;
 $("meta").max = LIMITES.metaMax;
 $("meta").value = LIMITES.metaPorDefecto;
 
-selector.addEventListener("change", () => dibujarCamposNombres(Number(selector.value)));
+selector.addEventListener("change", () => {
+  dibujarCamposNombres(Number(selector.value));
+  actualizarOpcionesApuesta();
+});
+$("nombres").addEventListener("input", actualizarOpcionesApuesta);
+$("semilla").addEventListener("input", () => bloquearApuesta($("semilla").value.trim() !== ""));
 $("form-config").addEventListener("submit", largar);
 $("btn-proxima").addEventListener("click", proximaRonda);
 $("btn-auto").addEventListener("click", alternarAuto);
@@ -172,5 +234,7 @@ $("btn-silencio").addEventListener("click", () => {
 });
 
 mostrarSilencio(sonido.silenciado);
+mostrarSaldo(billetera.saldo);
+actualizarOpcionesApuesta();
 mostrarPantalla("config");
 mostrarHistorial();
