@@ -35,7 +35,7 @@ tests/          tests del motor y del azar
 Los módulos ES no andan abriendo el archivo con doble clic; hace falta un servidor local:
 
 ```bash
-npm start        # http://localhost:8000
+npm start        # http://localhost:8000 (la página se adapta a celular, tablet y compu)
 npm install      # la primera vez (instala Vitest)
 npm test         # corre los tests una vez
 npm run test:watch  # los vuelve a correr al guardar

@@ -89,6 +89,15 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - Que la pista, el podio y el formulario no se corten ni obliguen a hacer scroll horizontal.
 - Probar también en un celular real, no solo en el navegador de la compu.
 
+> [!tip] Lo que se aprendió
+> - **Medir antes de arreglar.** Se cargó el juego en pantallas de 320, 480, 768 y 1024 px y se midió: ¿hay scroll horizontal?, ¿algo se sale de la pantalla?, ¿los controles miden al menos 44 px? Resultado: no había desbordes, pero **todos los controles medían 36–40 px** (y los "Repetir" 29 px), muy chicos para el dedo.
+> - **Zonas táctiles de 44 px:** `button, input, select { min-height: 2.75rem; }`.
+> - **Tramos de ancho:** celular (hasta 480 px), tablet (desde 768 px) y compu (desde 1024 px). Se diseñó pensando primero en lo angosto y se mejora al haber más lugar (*mobile first*).
+> - **Layouts que se acomodan solos**, sin media query: `grid-template-columns: repeat(auto-fit, minmax(...))` en los nombres de los jugadores y en las tarjetas de estadísticas, y `flex-wrap` en las cabeceras.
+> - **Mirar, no solo medir:** las capturas mostraron cosas que los números no: el caballo tapaba la bandera 🏁 y las tarjetas quedaban 3 + 1 huérfana. Se corrigieron.
+> - Detalles: `viewport-fit=cover` y `env(safe-area-inset-*)` para celulares con "notch", `text-size-adjust` contra el agrandado automático de texto, y un tramo para celular en horizontal (`orientation: landscape`).
+> - Lo que **no** se probó: un celular real (se emuló el ancho en Chromium).
+
 ## Listo cuando
 
 - [x] Los caballos se mueven con animación suave
@@ -96,8 +105,8 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - [x] El historial sobrevive a cerrar la pestaña
 - [x] Hay una pantalla de estadísticas con datos correctos
 - [x] Las apuestas usan solo fichas virtuales y está aclarado
-- [ ] La misma página se adapta a pantallas chicas y grandes con media queries, sin versión aparte
-- [ ] Los tests de la Fase 1 siguen pasando
+- [x] La misma página se adapta a pantallas chicas y grandes con media queries, sin versión aparte
+- [x] Los tests de la Fase 1 siguen pasando
 
 > [!note] Para estudiar
 > Conceptos: transiciones CSS, Web Storage, diseño responsive y media queries, serialización con JSON.

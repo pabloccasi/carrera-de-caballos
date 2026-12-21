@@ -27,7 +27,7 @@ Que haya más para hacer y que sea más lindo jugar.
 - [x] Hay animación y sonido (con botón de silencio)
 - [x] El historial y las estadísticas se guardan entre sesiones
 - [x] Se puede apostar con fichas virtuales (sin dinero real)
-- [ ] Se juega cómodo en pantallas chicas y grandes (una sola web adaptativa con media queries)
+- [x] Se juega cómodo en pantallas chicas y grandes (una sola web adaptativa con media queries)
 
 ## 3. Escalar los usuarios
 
