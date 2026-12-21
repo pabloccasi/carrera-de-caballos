@@ -17,6 +17,17 @@ export function mostrarPantalla(nombre) {
   $("pantalla-carrera").hidden = nombre !== "carrera";
 }
 
+// Botón de silencio: aria-pressed dice si el sonido está silenciado,
+// y aria-label/title le cuentan a un lector de pantalla qué hace el botón.
+export function mostrarSilencio(silenciado) {
+  const boton = $("btn-silencio");
+  boton.textContent = silenciado ? "🔇" : "🔊";
+  boton.setAttribute("aria-pressed", String(silenciado));
+  const texto = silenciado ? "Activar sonido" : "Silenciar sonido";
+  boton.setAttribute("aria-label", texto);
+  boton.title = texto;
+}
+
 // ---------- Configuración ----------
 
 // Dibuja un campo de nombre por jugador, conservando lo ya escrito.

@@ -2,9 +2,11 @@
 // Acá vive el estado de la partida; las reglas siguen estando en motor.js.
 
 import { mulberry32, semillaAleatoria } from "./azar.js";
+import { crearSonido } from "./sonido.js";
 import { LIMITES, crearCarrera, jugarRonda, calcularPodio, validarConfig } from "./motor.js";
 import {
   mostrarPantalla,
+  mostrarSilencio,
   dibujarCamposNombres,
   leerConfig,
   mostrarErrores,
@@ -21,6 +23,8 @@ const MS_POR_VELOCIDAD = { 1: 1500, 2: 1000, 3: 600, 4: 300, 5: 150 };
 // Duración de la animación de cada avance (ms).
 const DURACION_MANUAL_MS = 450;
 const DURACION_MAX_MS = 600;
+
+const sonido = crearSonido();
 
 let carrera = null;
 let azar = null;
@@ -39,6 +43,9 @@ function refrescar() {
 
 function proximaRonda() {
   carrera = jugarRonda(carrera, azar);
+  sonido.sonarAvance();
+  // ¿Alguien cruzó la meta justo en esta ronda?
+  if (carrera.jugadores.some((j) => j.llegada === carrera.ronda)) sonido.sonarLlegada();
   if (carrera.terminada) detenerAuto();
   refrescar();
 }
@@ -81,6 +88,7 @@ function largar(evento) {
   carrera = crearCarrera({ nombres: config.nombres, meta: config.meta });
 
   mostrarPantalla("carrera");
+  sonido.sonarLargada(); // sale de un clic, así que el navegador deja sonar
   prepararPista(carrera);
   fijarDuracion(DURACION_MANUAL_MS);
   refrescar();
@@ -109,5 +117,10 @@ $("form-config").addEventListener("submit", largar);
 $("btn-proxima").addEventListener("click", proximaRonda);
 $("btn-auto").addEventListener("click", alternarAuto);
 $("btn-nueva").addEventListener("click", nuevaCarrera);
+$("btn-silencio").addEventListener("click", () => {
+  mostrarSilencio(sonido.alternarSilencio());
+  sonido.sonarAvance(); // se escucha solo si se acaba de reactivar
+});
 
+mostrarSilencio(sonido.silenciado);
 mostrarPantalla("config");

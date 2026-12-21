@@ -24,6 +24,13 @@ creado: 2026-12-21
 - Botón de **silencio** visible y que se recuerde la elección.
 - Nada de sonido automático al abrir la página (los navegadores lo bloquean igual).
 
+> [!tip] Lo que se aprendió
+> - Los sonidos se **generan con la Web Audio API** (osciladores), así no hay archivos de audio ni derechos de autor. Ver `src/sonido.js`.
+> - El `AudioContext` se crea con el primer sonido, que sale del clic en "Largar". Sin gesto de la persona, el navegador no deja sonar.
+> - `crearSonido()` recibe el contexto de audio y el almacenamiento por parámetro (**inyección de dependencias**). Por eso los tests usan un audio y un `localStorage` falsos y corren sin navegador (`tests/sonido.test.js`).
+> - El botón usa `aria-pressed` y `aria-label` para que un lector de pantalla entienda qué hace.
+> - Sonidos: largada (3 pitidos y uno agudo), avance (clop clop, uno por ronda) y llegada (do-mi-sol cuando alguien cruza la meta).
+
 ### 3. Historial en localStorage
 - Guardar cada carrera: fecha, semilla, jugadores, podio.
 - Limitar la cantidad (por ejemplo las últimas 50).
@@ -61,7 +68,7 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 ## Listo cuando
 
 - [x] Los caballos se mueven con animación suave
-- [ ] El sonido se puede silenciar y se recuerda
+- [x] El sonido se puede silenciar y se recuerda
 - [ ] El historial sobrevive a cerrar la pestaña
 - [ ] Hay una pantalla de estadísticas con datos correctos
 - [ ] Las apuestas usan solo fichas virtuales y está aclarado

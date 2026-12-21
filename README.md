@@ -20,6 +20,7 @@ index.html      estructura de la página
 estilos.css     aspecto
 src/motor.js    reglas del juego (sin DOM)
 src/azar.js     azar con semilla (mulberry32)
+src/sonido.js   efectos de sonido (Web Audio) y silencio
 src/pantalla.js dibuja y lee del DOM
 src/main.js     conecta todo
 tests/          tests del motor y del azar
