@@ -43,10 +43,16 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - Si el saldo llega a 0, se reinicia.
 - Guardar el saldo en `localStorage`.
 
-### 6. Versión celular
-- Diseño que se adapte a pantalla angosta (`@media`, `flex`).
-- Botones grandes para el dedo.
-- Probar en el celular real, no solo en el navegador de la compu.
+### 6. Diseño adaptativo (responsive)
+
+> [!note] Sin versión aparte para celulares
+> Por ahora hay **una sola web** que se adapta al tamaño de pantalla con media queries. No se hace una versión de celular separada ([[06 Decisiones#D-004 Web adaptativa, sin versión para celulares|D-004]]).
+
+- Revisar `estilos.css` y ampliar las `@media` (hoy hay una sola, para pantallas de hasta 480 px).
+- Probar varios anchos (por ejemplo 320, 480, 768 y 1024 px) con las herramientas de desarrollo del navegador.
+- Botones y campos con tamaño cómodo para tocar con el dedo.
+- Que la pista, el podio y el formulario no se corten ni obliguen a hacer scroll horizontal.
+- Probar también en un celular real, no solo en el navegador de la compu.
 
 ## Listo cuando
 
@@ -55,10 +61,10 @@ const lista = JSON.parse(localStorage.getItem("historial") ?? "[]");
 - [ ] El historial sobrevive a cerrar la pestaña
 - [ ] Hay una pantalla de estadísticas con datos correctos
 - [ ] Las apuestas usan solo fichas virtuales y está aclarado
-- [ ] Se juega bien desde el celular
+- [ ] La misma página se adapta a pantallas chicas y grandes con media queries, sin versión aparte
 - [ ] Los tests de la Fase 1 siguen pasando
 
 > [!note] Para estudiar
-> Conceptos: transiciones CSS, Web Storage, diseño responsive, serialización con JSON.
+> Conceptos: transiciones CSS, Web Storage, diseño responsive y media queries, serialización con JSON.
 
 Siguiente: [[Fase 3 - Multijugador online]]

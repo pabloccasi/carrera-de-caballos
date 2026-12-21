@@ -38,6 +38,14 @@ Para anotar una nueva usá [[Plantilla de decision]].
 - **Por qué:** es rápido, usa módulos ES sin configurar nada y tiene la misma forma de escribir tests que Jest (`test`, `expect`), así que lo que aprenda sirve para los dos.
 - **Afecta a:** `tests/`, `package.json` ([[Fase 1 - Ordenar y configurar]])
 
+### D-004 Web adaptativa, sin versión para celulares
+
+- **Fecha:** 2026-12-21
+- **Estado:** ✅ tomada
+- **Decisión:** por ahora **no hay versión para celulares**. La primera versión es una web adaptativa (responsive) con media queries: un solo código que se acomoda al tamaño de pantalla.
+- **Por qué:** mantener dos versiones duplica el trabajo y los bugs; con una sola web alcanza para empezar.
+- **Afecta a:** `estilos.css` ([[Fase 2 - Mejor experiencia]], paso 6). La idea de PWA queda para después ([[Fase 4 - Publicar y escalar]]).
+
 ## Pendientes
 
 | Tema | Opciones | Se decide en |

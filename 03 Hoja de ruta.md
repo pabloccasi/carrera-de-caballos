@@ -12,7 +12,7 @@ creado: 2026-12-21
 | Fase | Nombre | Qué logro | Depende de |
 |---|---|---|---|
 | 1 | [[Fase 1 - Ordenar y configurar\|Ordenar y configurar]] | Repo, archivos separados, motor puro, azar con semilla, tests, configuración, GitHub Pages | — |
-| 2 | [[Fase 2 - Mejor experiencia\|Mejor experiencia]] | Animación, sonido, historial, estadísticas, fichas virtuales, celular | Fase 1 |
+| 2 | [[Fase 2 - Mejor experiencia\|Mejor experiencia]] | Animación, sonido, historial, estadísticas, fichas virtuales, diseño adaptativo | Fase 1 |
 | 3 | [[Fase 3 - Multijugador online\|Multijugador online]] | Node.js + Socket.IO, salas con código, reconexión, tests | Fase 1 (motor) |
 | 4 | [[Fase 4 - Publicar y escalar\|Publicar y escalar]] | Deploy, PostgreSQL, ranking, prueba de carga, Redis, logs | Fase 3 |
 

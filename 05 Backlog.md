@@ -28,7 +28,7 @@ Todas las tareas, agrupadas por fase. El detalle está en cada nota de fase.
 - [ ] Guardar historial en `localStorage`
 - [ ] Pantalla de estadísticas
 - [ ] Apuestas con fichas virtuales
-- [ ] Versión para celular
+- [ ] Diseño adaptativo con media queries (sin versión aparte para celulares)
 
 ## Fase 3 — [[Fase 3 - Multijugador online]]
 
